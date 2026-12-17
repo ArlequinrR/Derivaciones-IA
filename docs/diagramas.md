@@ -2,9 +2,9 @@
 
 ## 1. Del texto a la decisión
 
-![De las 120 derivaciones, 99 se procesan por reglas y 21 se consultan a Qwen](general.svg)
+![Protección de datos, clasificación y decisión de la gestora según la urgencia](general.svg)
 
-Las cifras corresponden al [CSV entregado](../salida.csv). La gestora decide y el médico revisa las alarmas y dudas.
+El [CSV](../salida.csv) conserva el orden original. La gestora puede filtrar por urgencia para distinguir las alertas y las dudas de los controles.
 
 ## 2. ¿Cuándo interviene Qwen?
 
@@ -16,6 +16,6 @@ El *baseline* clasifica por palabras clave. El [motor de seguridad](../src/hybri
 
 ![Validación del modelo, respaldo y control de las propuestas regulares](control.svg)
 
-**Ejemplo.** En DER-046, «sin síntomas» sugería Regular. El [control de prioridad](../src/hybrid/priority.py) detectó un hallazgo nuevo y solicitó revisión humana.
+**Ejemplo.** Si una nota de control menciona un hallazgo nuevo, el [control de prioridad](../src/hybrid/priority.py) puede pedir revisión aunque el texto diga «sin síntomas».
 
 [Volver al proyecto](../README.md) · [Ver resultados](../reports/prioridad.md)

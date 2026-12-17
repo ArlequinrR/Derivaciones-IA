@@ -1,8 +1,14 @@
 # Derivaciones IA
 
-Clasifica derivaciones escritas en español y propone especialidad, urgencia y una explicación breve. Las reglas protegen las alertas y Qwen interviene ante dudas de clasificación. **La decisión final es humana.** Proyecto con [datos ficticios](Data/Raw/LEEME.txt), sin validación clínica.
+Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué especialidad enviarlas**. Antes de clasificar, el sistema oculta los datos personales que reconoce. La decisión final es humana. Proyecto con [datos ficticios](Data/Raw/LEEME.txt), sin validación clínica.
 
 [CSV de entrega](salida.csv) · [Diagramas](docs/diagramas.md) · [Guía de uso y evaluación](docs/uso.md) · [Enunciado](PROBLEM.MD)
+
+## Cómo usar la propuesta
+
+![Del texto de la derivación a la revisión de alertas, dudas y consultas de control](docs/general.svg)
+
+El CSV conserva el orden de entrada. Filtra la columna `urgencia` para localizar los casos **Urgente** y **Revisión humana** antes de gestionar los controles. La columna `explicacion` muestra qué dato motivó la propuesta.
 
 ## Ejecución rápida
 
@@ -20,13 +26,11 @@ El ejemplo genera `Data/Output/hibrido/salida.csv`. Para otro lote, guarda un CS
 docker compose run --rm app python main.py --entrada Data/Entrada/lote.csv --salida Data/Output/lote.csv
 ```
 
-## Qué hace el sistema
-
-![Ejemplo del concurso con 120 derivaciones](docs/general.svg)
-
-El [flujo](src/hybrid/decision.py) oculta identificadores conocidos y aplica reglas de seguridad y palabras clave. Solo consulta a Qwen si las reglas permiten continuar y falta una clasificación. Si la IA falla, marca «Respaldo.» y conserva las reglas de seguridad. Costo local de API de US$0 por derivación, sin incluir equipo ni electricidad.
+El [flujo](src/hybrid/decision.py) consulta a Qwen solo cuando las reglas permiten continuar y falta una clasificación. Si la IA falla, marca «Respaldo.» y conserva las reglas de seguridad. Costo local de API de US$0 por derivación, sin incluir equipo ni electricidad.
 
 ## Resultados del concurso
+
+Las 120 derivaciones son el lote de prueba. Solo 40 tienen etiquetas de referencia. El componente admite otros lotes sin exigir esas cantidades.
 
 | Método · 40 referencias | Urgentes detectadas | Preferentes → Regulares | Revisiones | F1 urgencia | F1 especialidad |
 |---|---:|---:|---:|---:|---:|
