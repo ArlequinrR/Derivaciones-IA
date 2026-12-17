@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465" role="img" aria-labelledby="title desc">
+<title id="title">Validación y control de prioridad</title><desc id="desc">Un fallo del modelo activa el respaldo. Las prioridades no confirmadas se revisan. Para aceptar Regular de Qwen se exige evidencia de estabilidad o prevención.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#52738A"/></marker></defs>
+<rect width="1000" height="465" rx="18" fill="#F4F8FB"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="22" y="24" width="200" height="78" rx="12" fill="#DEF5EF" stroke="#72C5B0" stroke-width="1.5"/>
+<text x="122" y="57" fill="#065A4F" text-anchor="middle" font-size="19" font-weight="700">Qwen local</text>
+<text x="122" y="82" fill="#126458" text-anchor="middle" font-size="16" font-weight="400">Respuesta JSON</text>
+<path d="M222 63 H253" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="256" y="24" width="330" height="78" rx="12" fill="#FFFFFF" stroke="#BDD0DD" stroke-width="1.5"/>
+<text x="421" y="57" fill="#14334A" text-anchor="middle" font-size="19" font-weight="700">Validar la respuesta</text>
+<text x="421" y="82" fill="#3E5C72" text-anchor="middle" font-size="16" font-weight="400">Categorías y cita de hasta 30 palabras</text>
+<path d="M586 63 H691" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="639" y="53" fill="#714408" text-anchor="middle" font-size="16" font-weight="600">Fallo</text>
+<rect x="694" y="24" width="284" height="78" rx="12" fill="#FFF2D9" stroke="#DBB366" stroke-width="1.5"/>
+<text x="836" y="57" fill="#784806" text-anchor="middle" font-size="19" font-weight="700">Respaldo marcado</text>
+<text x="836" y="82" fill="#805314" text-anchor="middle" font-size="16" font-weight="400">Baseline y revisión humana</text>
+<path d="M421 102 V147" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="455" y="130" fill="#126458" text-anchor="middle" font-size="16" font-weight="600">Válida</text>
+<rect x="22" y="152" width="200" height="78" rx="12" fill="#E9F2FF" stroke="#8DB4E2" stroke-width="1.5"/>
+<text x="122" y="185" fill="#154474" text-anchor="middle" font-size="19" font-weight="700">Reglas</text>
+<text x="122" y="210" fill="#305A86" text-anchor="middle" font-size="16" font-weight="400">Propuesta directa</text>
+<path d="M222 191 H253" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="256" y="150" width="330" height="82" rx="12" fill="#15344B" stroke="#15344B" stroke-width="1.5"/>
+<text x="421" y="185" fill="#FFFFFF" text-anchor="middle" font-size="19" font-weight="700">Control de prioridad</text>
+<text x="421" y="210" fill="#DBE9F1" text-anchor="middle" font-size="16" font-weight="400">Las alarmas previas se mantienen</text>
+<path d="M586 191 H691" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="694" y="150" width="284" height="82" rx="12" fill="#FFF2D9" stroke="#DBB366" stroke-width="1.5"/>
+<text x="836" y="173" fill="#784806" text-anchor="middle" font-size="19" font-weight="700">Revisión humana</text>
+<text x="836" y="198" fill="#805314" text-anchor="middle" font-size="16" font-weight="400">Urgencia sin confirmar o</text>
+<text x="836" y="219" fill="#805314" text-anchor="middle" font-size="16" font-weight="400">baja confianza de Qwen</text>
+<path d="M421 232 V266 H172 V303" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M421 232 V266 H500 V303" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M421 232 V266 H828 V303" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="22" y="306" width="300" height="130" rx="12" fill="#E9F2FF" stroke="#8DB4E2" stroke-width="1.5"/>
+<text x="172" y="341" fill="#154474" text-anchor="middle" font-size="19" font-weight="700">Preferente</text>
+<text x="172" y="366" fill="#305A86" text-anchor="middle" font-size="16" font-weight="400">Prioridad ya propuesta o</text>
+<text x="172" y="387" fill="#305A86" text-anchor="middle" font-size="16" font-weight="400">criterio explícito al revisar</text>
+<text x="172" y="408" fill="#305A86" text-anchor="middle" font-size="16" font-weight="400">una propuesta Regular</text>
+<rect x="350" y="306" width="300" height="130" rx="12" fill="#FFF2D9" stroke="#DBB366" stroke-width="1.5"/>
+<text x="500" y="341" fill="#784806" text-anchor="middle" font-size="19" font-weight="700">Revisión humana</text>
+<text x="500" y="366" fill="#805314" text-anchor="middle" font-size="16" font-weight="400">Duda sobre la evolución o</text>
+<text x="500" y="387" fill="#805314" text-anchor="middle" font-size="16" font-weight="400">propuesta Regular de Qwen</text>
+<text x="500" y="408" fill="#805314" text-anchor="middle" font-size="16" font-weight="400">sin evidencia suficiente</text>
+<rect x="678" y="306" width="300" height="130" rx="12" fill="#DEF5EF" stroke="#72C5B0" stroke-width="1.5"/>
+<text x="828" y="341" fill="#065A4F" text-anchor="middle" font-size="19" font-weight="700">Regular</text>
+<text x="828" y="366" fill="#126458" text-anchor="middle" font-size="16" font-weight="400">Sin señales de cambio. Qwen</text>
+<text x="828" y="387" fill="#126458" text-anchor="middle" font-size="16" font-weight="400">requiere además indicios de</text>
+<text x="828" y="408" fill="#126458" text-anchor="middle" font-size="16" font-weight="400">estabilidad o prevención.</text>
+</g></svg>

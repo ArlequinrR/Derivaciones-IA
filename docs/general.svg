@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="268" viewBox="0 0 1000 268" role="img" aria-labelledby="title desc">
+<title id="title">De la derivación a la decisión humana</title><desc id="desc">De 120 textos protegidos, 99 siguen la vía de reglas y 21 pasan por Qwen local. El CSV entrega una propuesta para revisión y decisión humana.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#52738A"/></marker></defs>
+<rect width="1000" height="268" rx="18" fill="#F4F8FB"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<rect x="20" y="82" width="158" height="104" rx="12" fill="#15344B" stroke="#15344B" stroke-width="1.5"/>
+<text x="99" y="116" fill="#FFFFFF" text-anchor="middle" font-size="19" font-weight="700">120 textos</text>
+<text x="99" y="141" fill="#DBE9F1" text-anchor="middle" font-size="16" font-weight="400">Derivaciones</text>
+<text x="99" y="162" fill="#DBE9F1" text-anchor="middle" font-size="16" font-weight="400">en CSV</text>
+<path d="M178 134 H209" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="212" y="82" width="168" height="104" rx="12" fill="#FFFFFF" stroke="#BDD0DD" stroke-width="1.5"/>
+<text x="296" y="116" fill="#14334A" text-anchor="middle" font-size="19" font-weight="700">Anonimizar</text>
+<text x="296" y="141" fill="#3E5C72" text-anchor="middle" font-size="16" font-weight="400">Ocultar nombres,</text>
+<text x="296" y="162" fill="#3E5C72" text-anchor="middle" font-size="16" font-weight="400">RUT y contactos</text>
+<path d="M380 134 H402 V69 H425" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M380 134 H402 V199 H425" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="428" y="22" width="194" height="94" rx="12" fill="#E9F2FF" stroke="#8DB4E2" stroke-width="1.5"/>
+<text x="525" y="51" fill="#154474" text-anchor="middle" font-size="19" font-weight="700">99 por reglas</text>
+<text x="525" y="76" fill="#305A86" text-anchor="middle" font-size="16" font-weight="400">Seguridad y</text>
+<text x="525" y="97" fill="#305A86" text-anchor="middle" font-size="16" font-weight="400">palabras clave</text>
+<rect x="428" y="152" width="194" height="94" rx="12" fill="#DEF5EF" stroke="#72C5B0" stroke-width="1.5"/>
+<text x="525" y="181" fill="#065A4F" text-anchor="middle" font-size="19" font-weight="700">21 a Qwen local</text>
+<text x="525" y="206" fill="#126458" text-anchor="middle" font-size="16" font-weight="400">20 respuestas</text>
+<text x="525" y="227" fill="#126458" text-anchor="middle" font-size="16" font-weight="400">y 1 respaldo</text>
+<path d="M622 69 H638 V112 H654" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M622 199 H638 V156 H654" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="657" y="82" width="138" height="104" rx="12" fill="#FFFFFF" stroke="#BDD0DD" stroke-width="1.5"/>
+<text x="726" y="116" fill="#14334A" text-anchor="middle" font-size="19" font-weight="700">salida.csv</text>
+<text x="726" y="141" fill="#3E5C72" text-anchor="middle" font-size="16" font-weight="400">1 propuesta</text>
+<text x="726" y="162" fill="#3E5C72" text-anchor="middle" font-size="16" font-weight="400">por caso</text>
+<path d="M795 134 H824" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="827" y="82" width="153" height="104" rx="12" fill="#15344B" stroke="#15344B" stroke-width="1.5"/>
+<text x="903.5" y="116" fill="#FFFFFF" text-anchor="middle" font-size="19" font-weight="700">Decisión</text>
+<text x="903.5" y="141" fill="#DBE9F1" text-anchor="middle" font-size="16" font-weight="400">La gestora</text>
+<text x="903.5" y="162" fill="#DBE9F1" text-anchor="middle" font-size="16" font-weight="400">decide</text>
+</g></svg>

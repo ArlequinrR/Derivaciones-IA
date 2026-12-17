@@ -6,6 +6,12 @@ El componente propone especialidad, prioridad, evidencia y confianza. La gestora
 
 **Resultado principal.** En las 40 referencias, el híbrido identificó las 8 urgencias sin falsas alarmas. Ningún caso urgente o preferente pasó a Regular. Dejó 8 decisiones de prioridad en revisión humana.
 
+## Cómo funciona
+
+![Flujo de las 120 derivaciones desde la anonimización hasta la decisión humana](docs/general.svg)
+
+El CSV incluye especialidad, prioridad, evidencia y confianza. [Ver cuándo interviene Qwen y cómo se valida la prioridad](docs/diagramas.md).
+
 ## Reproducción desde cero
 
 Se necesita Docker con contenedores Linux y Compose v2 reciente. Los comandos usan CPU por defecto. No se requieren claves de API, Python local ni una GPU. La primera ejecución descarga las imágenes y el modelo de 2,5 GB. Para clonar se requiere acceso al repositorio privado. Si se usa el ZIP, abrir la carpeta extraída y comenzar por el primer comando de Docker.
