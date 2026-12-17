@@ -6,6 +6,12 @@ __pycache__/
 .env
 .env.*
 *.log
+*.csv
+!/salida.csv
+!/Data/Raw/derivaciones.csv
+!/Data/Raw/etiquetas.csv
+Data/Entrada/*
+!Data/Entrada/.gitkeep
 Data/Processed/*
 !Data/Processed/.gitkeep
 Data/Output/*

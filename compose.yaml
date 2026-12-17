@@ -18,9 +18,11 @@ services:
         condition: service_healthy
     environment:
       OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL:
       OLLAMA_TIMEOUT: "180"
     volumes:
       - ./Data/Raw:/app/Data/Raw:ro
+      - ./Data/Entrada:/app/Data/Entrada:ro
       - ./Data/Output:/app/Data/Output
 
 volumes:

@@ -1,7 +1,7 @@
 """Cascada de reglas, clasificación léxica y consulta semántica selectiva."""
 
 from src.baseline import classify
-from src.hybrid.llm import ModelError, propose
+from src.hybrid.llm import ModelError, propose, validate_proposal
 from src.hybrid.priority import priority_guard
 from src.hybrid.safety import SafetyAssessment, assess
 from src.preprocessing import anonymize
@@ -47,7 +47,7 @@ def protect_priority(result, text, *, from_model=False):
     return result
 
 
-def predict_hybrid(derivacion_id: str, texto: str) -> dict[str, str]:
+def predict_hybrid(derivacion_id: str, texto: str, *, provider=None) -> dict[str, str]:
     clean = anonymize(texto or "")
     safety = assess(clean)
     base = classify(clean)
@@ -57,8 +57,12 @@ def predict_hybrid(derivacion_id: str, texto: str) -> dict[str, str]:
         result["explicacion"] = "Reglas. " + " ".join(result["explicacion"].split()[:29])
         return {"derivacion_id": derivacion_id, **result}
     try:
-        proposal = propose(clean)
-    except ModelError:
+        if provider is None:
+            proposal = propose(clean)
+        else:
+            # El adaptador solo recibe el texto protegido, nunca el ID ni las etiquetas.
+            proposal = validate_proposal(provider(clean), clean).copy()
+    except (ModelError, OSError):
         result = enforce(base, safety)
         result["explicacion"] = "Respaldo. " + " ".join(result["explicacion"].split()[:29])
     else:

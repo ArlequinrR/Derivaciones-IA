@@ -5,4 +5,4 @@ COPY src/ src/
 COPY config/ config/
 COPY tests/ tests/
 COPY main.py .
-CMD ["python", "main.py", "--hibrido"]
+CMD ["python", "main.py"]

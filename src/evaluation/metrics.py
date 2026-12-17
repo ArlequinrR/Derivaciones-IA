@@ -13,14 +13,26 @@ LEVELS = ("Urgente", "Preferente", "Regular")
 REVIEW = "Revisión humana"
 
 
-def read(path):
+def read(path, *, reference=False):
     rows = {}
+    levels = LEVELS if reference else LEVELS + (REVIEW,)
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        for row in csv.DictReader(stream):
-            key = row["derivacion_id"]
+        reader = csv.DictReader(stream, strict=True)
+        fields = reader.fieldnames or []
+        required = {"derivacion_id", "especialidad", "urgencia"}
+        if not required.issubset(fields) or len(fields) != len(set(fields)) or "" in fields:
+            raise ValueError("Se requieren columnas únicas con derivacion_id, especialidad y urgencia.")
+        for row in reader:
+            if None in row or None in row.values():
+                raise ValueError(f"Número de columnas inválido en línea {reader.line_num}.")
+            key = row["derivacion_id"].strip()
             if not key or key in rows:
                 raise ValueError("Hay identificadores vacíos o duplicados.")
+            if row["especialidad"] not in SPECIALTIES or row["urgencia"] not in levels:
+                raise ValueError(f"Categoría fuera del contrato en línea {reader.line_num}.")
             rows[key] = (row["especialidad"], row["urgencia"])
+    if not rows:
+        raise ValueError("El CSV no contiene registros.")
     return rows
 
 
@@ -35,19 +47,27 @@ def score(pairs, classes, abstain=False):
     for label, row in matrix.items():
         actual = sum(row.values())
         predicted = sum(r[label] for r in matrix.values())
-        if not actual:
-            raise ValueError(f"Faltan referencias para {label}.")
-        f1[label] = 2 * row[label] / (actual + predicted)
+        if actual + predicted:
+            f1[label] = 2 * row[label] / (actual + predicted)
     return matrix, f1
 
 
+def sensitivity(matrix, label):
+    total = sum(matrix[label].values())
+    return f"{matrix[label][label]}/{total}" if total else "N/D"
+
+
 def report(labels, predictions, name="baseline"):
+    if not labels:
+        raise ValueError("Se requiere al menos una referencia.")
     if labels.keys() - predictions.keys():
         raise ValueError("Faltan predicciones etiquetadas.")
-    lines = [f"# Evaluación del {name}", "",
+    heading = f"Evaluación del {name}" if name else "Evaluación de predicciones"
+    lines = [f"# {heading}", "",
              f"Se evaluaron {len(labels)} de {len(predictions)} predicciones por ID. "
              "Las filas son referencias y las columnas son propuestas.", "",
-             "El F1 macro da el mismo peso a cada clase. Una revisión cuenta como "
+             "El F1 macro pondera por igual las clases presentes en las referencias o "
+             "propuestas evaluadas. Una revisión cuenta como "
              "falso negativo para la prioridad real y queda fuera del promedio como clase propia."]
     for i, (title, classes) in enumerate((("Especialidad", SPECIALTIES), ("Urgencia", LEVELS))):
         pairs = ((ref[i], predictions[k][i]) for k, ref in labels.items())
@@ -56,19 +76,21 @@ def report(labels, predictions, name="baseline"):
         columns = list(matrix[classes[0]])
         lines.extend(["", f"## {title}", "",
                       f"**F1 macro {mean(f1.values()):.4f}** · {correct}/{len(labels)} aciertos", "",
-                      "| Real ↓ | " + " | ".join(columns) + " | F1 |",
-                      "|---|" + "---:|" * (len(columns) + 1)])
+                      "| Real ↓ | " + " | ".join(columns) + " | F1 | Falsos positivos |",
+                      "|---|" + "---:|" * (len(columns) + 2)])
         for c, row in matrix.items():
-            lines.append(f"| {c} | " + " | ".join(map(str, row.values())) + f" | {f1[c]:.4f} |")
+            value = f"{f1[c]:.4f}" if c in f1 else "N/D"
+            fp = sum(r[c] for r in matrix.values()) - row[c]
+            lines.append(f"| {c} | " + " | ".join(map(str, row.values())) + f" | {value} | {fp} |")
     urgent = matrix["Urgente"]
     preferred = matrix["Preferente"]
     reviews = sum(row[REVIEW] for row in matrix.values())
     covered = len(labels) - reviews
-    lines.extend(["", f"- Sensibilidad de Urgente {urgent['Urgente']}/{sum(urgent.values())}. "
+    lines.extend(["", f"- Sensibilidad de Urgente {sensitivity(matrix, 'Urgente')}. "
                   f"Urgentes clasificadas como regulares {urgent['Regular']}.",
                   f"- Urgentes enviadas a revisión {urgent[REVIEW]}. "
                   f"Falsas alarmas urgentes {sum(row['Urgente'] for k,row in matrix.items() if k != 'Urgente')}.",
-                  f"- Sensibilidad de Preferente {preferred['Preferente']}/{sum(preferred.values())}. "
+                  f"- Sensibilidad de Preferente {sensitivity(matrix, 'Preferente')}. "
                   f"Preferentes como regulares {preferred['Regular']}. En revisión {preferred[REVIEW]}.",
                   f"- Revisiones {reviews}/{len(labels)}. Cobertura {100*covered/len(labels):.1f} %.",
                   f"- Aciertos de prioridad entre casos con propuesta {correct}/{covered}." if covered
@@ -79,28 +101,48 @@ def report(labels, predictions, name="baseline"):
     for key, (s, u) in labels.items():
         ps, pu = predictions[key]
         if (s, u) != (ps, pu):
-            lines.append(f"| {key} | {s} | {ps} | {u} | {pu} |")
+            safe_key = " ".join(key.splitlines()).replace("|", "&#124;")
+            lines.append(f"| {safe_key} | {s} | {ps} | {u} | {pu} |")
     return "\n".join(lines) + "\n"
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--hibrido", action="store_true")
-    hybrid = parser.parse_args().hibrido
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--hibrido", action="store_true")
+    mode.add_argument("--baseline", action="store_true")
+    parser.add_argument("--etiquetas", type=Path, default=ROOT / "Data/Raw/etiquetas.csv")
+    parser.add_argument("--predicciones", type=Path)
+    parser.add_argument("--informe", type=Path)
+    args = parser.parse_args(argv)
     directory = ROOT / "Data/Output"
-    if hybrid:
+    if not args.baseline:
         directory /= "hibrido"
-    source = directory / "salida.csv"
-    labels = read(ROOT / "Data/Raw/etiquetas.csv")
-    predictions = read(source)
-    if len(labels) != 40 or len(predictions) != 120:
-        raise ValueError("Se requieren 40 referencias y 120 predicciones.")
-    result = report(labels, predictions, "híbrido" if hybrid else "baseline")
-    if hybrid:
-        with source.open(encoding="utf-8-sig", newline="") as stream:
-            fallback = sum(r["explicacion"].startswith("Respaldo. ") for r in csv.DictReader(stream))
-        result += f"\nRespaldo en {fallback}/{len(predictions)} derivaciones del lote completo.\n"
-    result += f"\nSHA-256 del CSV evaluado `{sha256(source.read_bytes()).hexdigest()}`\n"
-    target = directory / "evaluacion.md"
-    target.write_text(result, encoding="utf-8")
-    print(result)
+    source = args.predicciones or directory / "salida.csv"
+    target = args.informe or source.parent / "evaluacion.md"
+    name = "baseline" if args.baseline else "híbrido"
+    if args.predicciones and not (args.baseline or args.hibrido):
+        name = None
+    try:
+        labels = read(args.etiquetas, reference=True)
+        predictions = read(source)
+        result = report(labels, predictions, name)
+        if name != "baseline":
+            with source.open(encoding="utf-8-sig", newline="") as stream:
+                reader = csv.DictReader(stream)
+                if "explicacion" in reader.fieldnames:
+                    fallback = sum(r["explicacion"].startswith("Respaldo. ") for r in reader)
+                    result += f"\nRespaldo en {fallback}/{len(predictions)} derivaciones del lote completo.\n"
+        result += f"\nSHA-256 del CSV evaluado `{sha256(source.read_bytes()).hexdigest()}`\n"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists() and any(target.samefile(p) for p in (source, args.etiquetas)):
+            raise ValueError("El informe no puede sobrescribir las entradas.")
+        target.write_text(result, encoding="utf-8")
+    except (ValueError, OSError, csv.Error) as exc:
+        parser.error(str(exc))
+    # El detalle por ID se queda en el informe UTF-8, no en la consola.
+    print(f"Evaluadas {len(labels)} de {len(predictions)} predicciones. Informe: {target}")
+
+
+if __name__ == "__main__":
+    main()

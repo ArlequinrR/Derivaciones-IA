@@ -42,7 +42,10 @@ def _unique_object(pairs):
     return obj
 
 
-def _validate(result, text):
+def validate_proposal(result: object, text: str) -> dict[str, str]:
+    """Verifica el contrato y la evidencia de cualquier proveedor local."""
+    if not isinstance(text, str) or not text.strip() or anonymize(text) != text:
+        raise ModelError("Entrada vacía o sin anonimizar.")
     if not isinstance(result, dict) or result.keys() != _SCHEMA["properties"].keys():
         raise ModelError("Campos de respuesta inválidos.")
     if any(result[k] not in choices for k, choices in _CHOICES.items()):
@@ -55,6 +58,15 @@ def _validate(result, text):
     return result
 
 
+def _local_model() -> str:
+    name = os.getenv("OLLAMA_MODEL", MODEL)
+    # Solo nombres simples y etiquetas locales, sin registros, rutas ni variantes cloud.
+    if ("cloud" in name.lower()
+            or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*(?::[a-zA-Z0-9][a-zA-Z0-9._-]*)?", name)):
+        raise ModelError("Modelo local inválido.")
+    return name
+
+
 def propose(text: str) -> dict[str, str]:
     """Solo acepta texto protegido. HTTPConnection no usa proxies ni sigue redirecciones."""
     if not isinstance(text, str) or not text.strip() or anonymize(text) != text:
@@ -65,7 +77,7 @@ def propose(text: str) -> dict[str, str]:
         if not math.isfinite(timeout) or timeout <= 0:
             raise ModelError("Tiempo de espera inválido.")
         payload = {
-            "model": MODEL,
+            "model": _local_model(),
             "stream": False,
             "format": _SCHEMA,
             "messages": [
@@ -90,6 +102,6 @@ def propose(text: str) -> dict[str, str]:
         if envelope["done"] is not True or envelope.get("done_reason") == "length":
             raise ModelError("Respuesta incompleta.")
         result = json.loads(envelope["message"]["content"], object_pairs_hook=_unique_object)
-        return _validate(result, text)
+        return validate_proposal(result, text)
     except (OSError, HTTPException, ValueError, KeyError, TypeError, OverflowError, RecursionError):
         raise ModelError("Configuración, conexión o respuesta de Ollama inválida.") from None
