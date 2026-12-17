@@ -11,14 +11,22 @@ class HybridTests(unittest.TestCase):
         model.return_value = dict(especialidad="Traumatología", urgencia="Regular",
                                   explicacion="Control", confianza="alta")
         result = predict_hybrid("X", "Control. Fractura expuesta. Contacto: p@example.invalid")
-        model.assert_called_once_with("Control. Fractura expuesta. Contacto: [EMAIL]")
+        model.assert_not_called()
         self.assertEqual(result["urgencia"], "Urgente")
         self.assertNotIn("@", result["explicacion"])
+        predict_hybrid("X", "Control. Contacto: p@example.invalid")
+        model.assert_called_once_with("Control. Contacto: [EMAIL]")
+
+    @patch("src.hybrid.decision.propose")
+    def test_clear_priority_bypasses_model(self, model):
+        result = predict_hybrid("X", "Dolor persistente de rodilla.")
+        model.assert_not_called()
+        self.assertEqual(result["urgencia"], "Preferente")
 
     @patch("src.hybrid.decision.propose", side_effect=ModelError())
     def test_fallback(self, model):
-        result = predict_hybrid("X", "Presenta sangrado digestivo.")
-        self.assertEqual(result["urgencia"], "Urgente")
+        result = predict_hybrid("X", "Dolor de rodilla.")
+        self.assertEqual(result["urgencia"], "Revisión humana")
         self.assertTrue(result["explicacion"].startswith("Respaldo. "))
         self.assertLessEqual(len(result["explicacion"].split()), 30)
 

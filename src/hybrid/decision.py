@@ -1,4 +1,4 @@
-"""Primera etapa del híbrido. El baseline aporta la propuesta inicial."""
+"""Cascada de reglas, clasificación léxica y consulta semántica selectiva."""
 
 from src.baseline import classify
 from src.hybrid.llm import ModelError, propose
@@ -34,12 +34,16 @@ def predict_guarded(derivacion_id: str, texto: str) -> dict[str, str]:
 def predict_hybrid(derivacion_id: str, texto: str) -> dict[str, str]:
     clean = anonymize(texto or "")
     safety = assess(clean)
-    if not clean.strip():
-        return {"derivacion_id": derivacion_id, **enforce(classify(clean), safety)}
+    base = classify(clean)
+    # No delegar una prioridad ya resuelta ni una revisión obligatoria al LLM.
+    if base["urgencia"] != "Revisión humana" or safety.action != "pass":
+        result = enforce(base, safety)
+        result["explicacion"] = "Reglas. " + " ".join(result["explicacion"].split()[:29])
+        return {"derivacion_id": derivacion_id, **result}
     try:
         proposal = propose(clean)
     except ModelError:
-        result = enforce(classify(clean), safety)
+        result = enforce(base, safety)
         result["explicacion"] = "Respaldo. " + " ".join(result["explicacion"].split()[:29])
     else:
         if proposal["confianza"] == "baja":

@@ -2,6 +2,20 @@
 
 Propone especialidad, urgencia, evidencia y confianza para la gestora de derivaciones. Las alarmas y dudas requieren revisión médica. La decisión final es humana. [Desafío](PROBLEM.MD) con [120 registros ficticios](Data/Raw/LEEME.txt). Sin validación clínica.
 
+## Resultados sobre las 40 referencias
+
+| Método | F1 macro especialidad | F1 macro urgencia | Urgentes detectadas | Preferente → Regular |
+|---|---:|---:|---:|---:|
+| [Baseline](reports/baseline.md) | 97,37 % | 89,75 % | 8/8 | 1 |
+| [Qwen en todas las filas con reglas](reports/qwen-directo.md) | 83,07 % | 74,24 % | 8/8 | 10 |
+| [Híbrido selectivo](reports/hibrido.md) | 94,24 % | 93,44 % | 8/8 | 3 |
+
+Se eligió la consulta selectiva por su mayor F1 de prioridad y menor uso de cómputo frente a consultar siempre. En el lote de 120, las reglas resolvieron 99 casos, se aceptaron 20 respuestas de Qwen y una requirió respaldo. La etiqueta de revisión pasó de 21 a 1. Las alarmas siguen requiriendo atención humana.
+
+El híbrido pierde precisión de destino frente al baseline y rebaja tres prioridades preferentes. En DER-036, la cita incluye el crecimiento del bocio, pero el modelo asignó Regular. En DER-046, las reglas privilegiaron la ausencia de síntomas sobre la novedad del hallazgo. En DER-096, el modelo citó cinco semanas de dolor irradiado y tampoco priorizó la consulta. La evidencia textual permite detectar estos errores.
+
+En [robustez](reports/hibrido-robustez.md), acertó 9/18 decisiones frente a 5/18 del baseline. Derivó las cuatro urgencias a revisión sin identificarlas como urgentes. Solo solicitó 4 de las 6 revisiones esperadas. La mejora agregada no demuestra seguridad clínica.
+
 ## Reproducir con Docker Compose
 
 Desde la raíz del repositorio, con Docker en modo Linux y Compose v2 reciente. La configuración predeterminada usa CPU. Solo la descarga inicial de imágenes y pesos requiere Internet. No se necesitan claves, Python local ni bibliotecas adicionales.
@@ -12,7 +26,7 @@ docker compose exec -T ollama ollama pull qwen3:4b-instruct-2507-q4_K_M
 docker compose run --rm --build app
 ```
 
-El archivo para el evaluador es **`Data/Output/hibrido/salida.csv`**. El contador de respaldo identifica cuántas filas usaron la regla simple protegida. Si todas usan respaldo, revisar que `docker compose exec ollama ollama list` muestre el modelo. No presentar ese lote como inferencia de Qwen.
+El archivo para el evaluador es **`Data/Output/hibrido/salida.csv`**. El resumen separa las decisiones por reglas, las respuestas aceptadas de Qwen y los respaldos. Si ninguna respuesta de Qwen fue aceptada, revisar que `docker compose exec ollama ollama list` muestre el modelo.
 
 Para acelerar con NVIDIA compatible y Compose 2.30 o posterior, sustituir `docker compose` por `docker compose -f compose.yaml -f compose.gpu.yaml` en los tres comandos. El archivo adicional solo activa la GPU.
 
@@ -30,11 +44,16 @@ La primera orden ejecuta pruebas sin red. La segunda valida el CSV generado. La 
 
 ## Diseño del híbrido
 
+- **Consulta selectiva.** El motor de seguridad conserva las alarmas y las revisiones obligatorias. Si el baseline ya propone una prioridad, se conserva. Estas filas llevan «Reglas.» en la explicación. Solo se consulta Qwen cuando el baseline se abstiene y el motor permite continuar. Esto reduce el tiempo de CPU y evita que el modelo rebaje prioridades ya detectadas. También conserva posibles errores del baseline.
 - **Privacidad.** La aplicación anonimiza antes de enviar solo el texto a Ollama. El contenedor de inferencia no monta los datos, no publica puertos y desactiva las funciones de nube. Los datos ficticios se montan en modo lectura. Los pesos se guardan fuera de Git.
 - **Portabilidad.** Python 3.13.12 y Ollama 0.15.6. Qwen3 4B Instruct 2507 Q4_K_M de 2,5 GB, ID observado `0edcdef34593`. Temperatura 0 y semilla 42 reducen variabilidad. La cuantización y el hardware pueden afectar resultados. Costo de API por derivación de US$0, sin incluir infraestructura ni electricidad.
 - **Generalización.** El [prompt](config/prompt.txt) usa la guía ficticia sin ejemplos de evaluación, etiquetas, ajuste de pesos ni excepciones por ID. La confianza es cualitativa. Una confianza baja requiere revisión.
 - **Seguridad.** Las reglas prevalecen sobre Qwen. Una urgencia propuesta solo por el modelo pasa a revisión. Si falla la conexión o el JSON no respeta las categorías y la cita literal de hasta 30 palabras, se aplica el baseline con reglas y se marca «Respaldo.» en la explicación. Una cita literal evita invenciones, pero no garantiza pertinencia.
 - **Alcance.** Se usa el CSV del concurso sin servidor adicional. Qwen y el baseline comparten el mismo preprocesamiento. Solo la evaluación consulta etiquetas.
+
+## Cómo interpretar la comparación
+
+La primera ejecución (`e4c92ba`) restringía las categorías en el esquema JSON, pero solo mencionaba «Otra» en la instrucción de especialidad. Asignó esa categoría a 83 de 120 casos. Obtuvo F1 macro de 0,3627 en especialidad y 0,8704 en urgencia, con 15 respaldos. Se hizo una revisión general del prompt para definir los seis destinos y explicar cuándo abstenerse. El resultado final es una evaluación de desarrollo, porque se observaron métricas previas de los mismos casos. Las reglas, el baseline y los 18 casos permanecieron fijos.
 
 ## Motor de seguridad
 

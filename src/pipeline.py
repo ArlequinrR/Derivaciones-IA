@@ -27,6 +27,7 @@ def run(*, safety=False, hybrid=False) -> int:
         predictor = predict_guarded
         output = output.with_name("seguridad.csv")
     fallback = 0
+    rules = 0
     output.parent.mkdir(parents=True, exist_ok=True)
     seen = set()
     with (DATA / "Raw" / "derivaciones.csv").open(encoding="utf-8-sig", newline="") as source:
@@ -47,6 +48,7 @@ def run(*, safety=False, hybrid=False) -> int:
                     seen.add(key)
                     result = predictor(key, row["texto"])
                     fallback += result["explicacion"].startswith("Respaldo. ")
+                    rules += result["explicacion"].startswith("Reglas. ")
                     writer.writerow(result)
                     if hybrid and len(seen) % 10 == 0:
                         print(f"{len(seen)} procesadas, {fallback} con respaldo.", flush=True)
@@ -56,5 +58,5 @@ def run(*, safety=False, hybrid=False) -> int:
         finally:
             path.unlink(missing_ok=True)
     if hybrid:
-        print(f"Respaldo local en {fallback}/{len(seen)} derivaciones.")
+        print(f"Reglas {rules}, Qwen {len(seen)-rules-fallback}, respaldo {fallback}.")
     return len(seen)
