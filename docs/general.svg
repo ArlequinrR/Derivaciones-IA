@@ -19,7 +19,7 @@
 <text x="838" y="102" fill="#305A86" text-anchor="middle" font-size="16" font-weight="400">y consultar la IA si hace falta</text>
 <path d="M838 124 V155" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="24" y="158" width="952" height="76" rx="12" fill="#FFFFFF" stroke="#BDD0DD" stroke-width="1.5"/>
-<text x="500" y="190" fill="#14334A" text-anchor="middle" font-size="19" font-weight="700">La gestora recibe un CSV con una propuesta por derivación</text>
+<text x="500" y="190" fill="#14334A" text-anchor="middle" font-size="19" font-weight="700">La gestora ve las propuestas ordenadas por prioridad</text>
 <text x="500" y="215" fill="#3E5C72" text-anchor="middle" font-size="16" font-weight="400">Especialidad, urgencia, explicación y nivel de confianza</text>
 <path d="M162 234 V273" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path d="M500 234 V273" fill="none" stroke="#52738A" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>

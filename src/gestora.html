@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Derivaciones por prioridad</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fa;color:#18344a;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main{max-width:1240px;margin:auto;padding:32px 4%}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.8px;line-height:1.2;margin:0 0 8px}
+p{margin:0;color:#486073}
+small{display:block;font-weight:700;letter-spacing:1.6px;color:#006959;margin-bottom:9px}
+form{margin:24px 0 16px}
+nav,.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+nav{margin-bottom:16px}
+button,input,select{background:white;color:inherit;font:inherit;border:1px solid #c7d4de;border-radius:8px;padding:10px 14px}
+button,select{cursor:pointer}
+button:hover{border-color:#175981}
+nav button{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;flex:1 0 auto}
+nav button[aria-pressed=true]{background:#14344c;color:white;border-color:#14344c}
+button b,td span{color:var(--ink,#18344a);background:var(--bg,#e7eff6);border-radius:20px;padding:3px 10px;font-size:14px;font-weight:700;white-space:nowrap}
+.p0{--ink:#a32528;--bg:#ffe7e6}
+.p1{--ink:#824706;--bg:#fff0d0}
+.p2{--ink:#214fa0;--bg:#e6efff}
+.p3{--ink:#096452;--bg:#dff5ed}
+.search input,.search select{max-width:100%;min-width:0}
+output{margin-left:auto;font-size:14px;color:#415b70}
+#alert{margin:10px 0;color:#a32528;font-weight:600}
+.list{background:white;border:1px solid #d7e1e8;border-radius:12px;overflow:auto;max-height:68vh}
+table{width:100%;border-spacing:0;text-align:left;font-size:15px}
+th{position:sticky;top:0;background:#e5edf3;color:#304e65;font-size:14px}
+th,td{padding:14px 16px}
+td{border-top:1px solid #e2eaf0;overflow-wrap:anywhere}
+td:first-child{border-left:4px solid var(--ink)}
+td:nth-child(2){font-weight:600;min-width:110px}
+td:nth-child(3){min-width:170px}
+td:nth-child(4){width:47%;min-width:250px}
+td:last-child{text-transform:capitalize}
+tr:hover td{background:#f6fafc}
+#empty{padding:24px;text-align:center}
+@media(max-width:760px){
+main{padding:20px 12px}form{margin:16px 0}nav button{padding:8px;font-size:14px}
+.search>*{flex:1 1 135px}output{margin:0}.list{max-height:none}
+table,tbody,tr,td{display:block}thead{display:none}tr[hidden]{display:none}
+tr{padding:14px;border-bottom:1px solid #cad9e2}td{border:0!important;padding:3px}
+td:first-child,td:nth-child(2){display:inline-block}td:nth-child(3){font-weight:600;margin-top:6px}
+td:nth-child(4){width:100%;min-width:0}td:last-child{font-size:14px;color:#486073;text-transform:none}
+td:last-child:before{content:"Confianza de la propuesta · "}
+}
+@media print{form{display:none}.list{overflow:visible;max-height:none}th{position:static}tr{break-inside:avoid}}
+</style>
+<main>
+<small>GESTIÓN DE DERIVACIONES</small>
+<h1>Derivaciones por prioridad</h1>
+<p>Revisa primero las urgencias y las dudas con el médico. La decisión final es humana.</p>
+<form hidden autocomplete="off">
+<nav aria-label="Filtrar por prioridad">
+<button type="button" aria-pressed="true">Todas <b>$total</b></button>$tabs
+</nav>
+<div class="search">
+<input type="search" aria-label="Buscar por ID" placeholder="Buscar por ID">
+<select aria-label="Especialidad"><option value="">Todas las especialidades</option>$options</select>
+<button type="reset">Limpiar filtros</button>
+<output aria-live="polite"></output>
+</div>
+<p id="alert" role="status" hidden></p>
+</form>
+<div class="list" tabindex="0" role="region" aria-label="Propuestas ordenadas por prioridad">
+<table>
+<thead><tr><th>Prioridad</th><th>ID</th><th>Especialidad</th><th>Motivo de la propuesta</th><th>Confianza</th></tr></thead>
+<tbody>$rows</tbody>
+</table>
+<p id="empty" hidden>Sin coincidencias. Prueba con otro ID o limpia los filtros.</p>
+</div>
+</main>
+<script>
+const form = document.querySelector('form'), buttons = [...form.querySelectorAll('nav button')];
+const rows = [...document.querySelectorAll('tbody tr')], list = document.querySelector('.list');
+const search = form.querySelector('input'), specialty = form.querySelector('select');
+const notice = document.getElementById('alert');
+let selected = 0;
+function filter() {
+  const term = search.value.trim().toLowerCase();
+  let visible = 0, urgent = 0, review = 0;
+  buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === selected));
+  for (const row of rows) {
+    row.hidden = (selected !== 0 && row.className !== buttons[selected].className)
+      || !row.cells[1].textContent.toLowerCase().includes(term)
+      || (specialty.value !== '' && row.cells[2].textContent !== specialty.value);
+    if (!row.hidden) visible++;
+    else if (row.className === 'p0') urgent++;
+    else if (row.className === 'p1') review++;
+  }
+  form.querySelector('output').textContent = visible + ' de ' + rows.length + ' visibles';
+  notice.hidden = urgent + review === 0;
+  notice.textContent = 'Fuera del filtro · Urgentes ' + urgent + ' · Revisión humana ' + review;
+  document.getElementById('empty').hidden = visible !== 0;
+  list.scrollTop = 0;
+}
+buttons.forEach((button,i) => button.onclick = () => { selected = i; filter(); });
+form.onsubmit = event => event.preventDefault();
+form.oninput = filter;
+form.onreset = () => { selected = 0; queueMicrotask(filter); };
+form.hidden = false;
+filter();
+</script>
+</html>

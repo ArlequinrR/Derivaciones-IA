@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from src.baseline import classify
+from src.gestora import generate
 from src.preprocessing import anonymize
 
 FIELDS = ("derivacion_id", "especialidad", "urgencia", "explicacion", "confianza")
@@ -33,7 +34,8 @@ def run(*, mode="hibrido", source=None, output=None, provider=None) -> int:
     source = Path(source) if source is not None else DATA / "Raw/derivaciones.csv"
     output = Path(output) if output is not None else DATA / "Output" / filename
     destination = output.resolve()
-    if (destination in (source.resolve(), (DATA.parent / "salida.csv").resolve())
+    if (output.with_suffix(".gestora.html").resolve() == source.resolve()
+            or destination in (source.resolve(), (DATA.parent / "salida.csv").resolve())
             or destination.is_relative_to((DATA / "Raw").resolve())):
         raise ValueError("El destino coincide con la entrada o un archivo protegido.")
     fallback = 0
@@ -71,4 +73,5 @@ def run(*, mode="hibrido", source=None, output=None, provider=None) -> int:
     if mode == "hibrido":
         print(f"Reglas {rules}, IA {len(seen)-rules-fallback}, respaldo {fallback}.")
     print(f"{len(seen)} derivaciones procesadas en {output}")
+    print(f"Vista para la gestora en {generate(output)}")
     return len(seen)

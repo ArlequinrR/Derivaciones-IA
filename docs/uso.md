@@ -4,6 +4,8 @@
 
 ## Procesar otros lotes
 
+Cada CSV generado tiene una vista de solo lectura al lado. Por ejemplo, abre `lote.gestora.html` para consultar `lote.csv`. Los contadores muestran el total del lote. Dentro de cada prioridad se conserva el orden original. «Limpiar filtros» recupera todas las propuestas. Para regenerar la vista sin ejecutar el modelo, usa `python -m src.gestora Data/Output/lote.csv` con el CSV de resultados.
+
 Usa Docker con contenedores Linux y Compose v2 reciente. Desde un ZIP, abre la carpeta extraída. Para clonar el repositorio privado se requiere acceso. Completa el inicio rápido del README antes de procesar otros archivos.
 
 | Archivo CSV UTF-8 | Columnas requeridas |

@@ -7,6 +7,8 @@ __pycache__/
 .env.*
 *.log
 *.csv
+*.gestora.html
+!/salida.gestora.html
 !/salida.csv
 !/Data/Raw/derivaciones.csv
 !/Data/Raw/etiquetas.csv

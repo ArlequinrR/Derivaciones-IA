@@ -8,7 +8,7 @@ Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué es
 
 ![Del texto de la derivación a la revisión de alertas, dudas y consultas de control](docs/general.svg)
 
-El CSV conserva el orden de entrada. Filtra la columna `urgencia` para localizar los casos **Urgente** y **Revisión humana** antes de gestionar los controles. La columna `explicacion` muestra qué dato motivó la propuesta.
+Abre [salida.gestora.html](salida.gestora.html) en el navegador desde el proyecto descargado. La vista funciona sin conexión. Muestra primero **Urgente**, luego **Revisión humana**, **Preferente** y **Regular**. Busca por ID o filtra por especialidad. Si ocultas alertas, verás un aviso. El CSV de evaluación mantiene su orden original.
 
 ## Ejecución rápida
 
@@ -20,7 +20,7 @@ docker compose exec -T ollama ollama pull qwen3:4b-instruct-2507-q4_K_M
 docker compose run --rm --build app
 ```
 
-El ejemplo genera `Data/Output/hibrido/salida.csv`. Para otro lote, guarda un CSV UTF-8 con `derivacion_id` único y `texto` en `Data/Entrada/`. Puedes procesarlo sin etiquetas.
+El ejemplo genera `salida.csv` y `salida.gestora.html` en `Data/Output/hibrido/`. Para otro lote, guarda un CSV UTF-8 con `derivacion_id` único y `texto` en `Data/Entrada/`. Puedes procesarlo sin etiquetas.
 
 ```sh
 docker compose run --rm app python main.py --entrada Data/Entrada/lote.csv --salida Data/Output/lote.csv

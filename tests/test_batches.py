@@ -30,6 +30,7 @@ class BatchTests(unittest.TestCase):
         rows = self.batch("".join(f"X-{i},Fractura expuesta.\n" for i in range(5000)), provider=model)
         model.assert_not_called()
         self.assertEqual(len(rows), 5000)
+        self.assertTrue(self.output.with_suffix(".gestora.html").exists())
         self.assertEqual(rows[-1]["derivacion_id"], "X-4999")
         self.assertTrue(all(r["urgencia"] == "Urgente" for r in rows))
 

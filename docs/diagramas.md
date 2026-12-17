@@ -4,7 +4,7 @@
 
 ![Protección de datos, clasificación y decisión de la gestora según la urgencia](general.svg)
 
-El [CSV](../salida.csv) conserva el orden original. La gestora puede filtrar por urgencia para distinguir las alertas y las dudas de los controles.
+La [vista de la gestora](../salida.gestora.html) ordena las propuestas por prioridad. El [CSV](../salida.csv) conserva el orden original para la evaluación.
 
 ## 2. ¿Cuándo interviene Qwen?
 
