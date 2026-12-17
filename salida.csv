@@ -1,0 +1,121 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+DER-001,Cardiología,Regular,Reglas. Cardiología. El texto menciona «sin dolor de pecho». Prioridad por «control de rutina».,media
+DER-002,Dermatología,Revisión humana,Falta confirmar estabilidad o control preventivo. «Evaluación de rinitis alérgica estacional; derivar a inmunología.»,baja
+DER-003,Salud mental,Regular,Reglas. Salud mental. El texto menciona «estrés». Prioridad por «leve».,media
+DER-004,Traumatología,Regular,Reglas. Traumatología. El texto menciona «rodilla». Prioridad por «control posoperatorio».,media
+DER-005,Otra,Preferente,Reglas. Otra. El texto menciona «otorrinolaringología». Prioridad por «progresiva».,media
+DER-006,Gastroenterología,Urgente,Reglas. Revisión médica prioritaria. Alarma por «vomitos con sangre».,media
+DER-007,Gastroenterología,Preferente,Reglas. Gastroenterología. El texto menciona «tragar». Prioridad por «progresiva».,media
+DER-008,Cardiología,Regular,Reglas. Cardiología. El texto menciona «hipertensión». Prioridad por «control anual».,media
+DER-009,Dermatología,Revisión humana,"Falta confirmar estabilidad o control preventivo. «Verrugas en las manos, sin dolor ni sangrado.»",baja
+DER-010,Salud mental,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «ideas de quitarse la vida, plan».",media
+DER-011,Cardiología,Regular,Reglas. Cardiología. El texto menciona «sin dolor de pecho». Prioridad por «control de rutina».,media
+DER-012,Salud mental,Regular,Reglas. Salud mental. El texto menciona «depresión». Prioridad por «estable».,media
+DER-013,Salud mental,Regular,"Solicita certificado de aptitud para actividad física, sin síntomas.",alta
+DER-014,Dermatología,Revisión humana,"Falta confirmar estabilidad o control preventivo. «Verrugas en las manos, sin dolor ni sangrado.»",baja
+DER-015,Traumatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «fractura, expuesta».",media
+DER-016,Traumatología,Preferente,Reglas. Traumatología. El texto menciona «hombro». Prioridad por «persistente».,media
+DER-017,Salud mental,Regular,Reglas. Salud mental. El texto menciona «depresión». Prioridad por «estable».,media
+DER-018,Dermatología,Revisión humana,Falta confirmar estabilidad o control preventivo. «Evaluación de rinitis alérgica estacional; derivar a inmunología.»,baja
+DER-019,Dermatología,Regular,Reglas. Dermatología. El texto menciona «dermatitis». Prioridad por «estable».,media
+DER-020,Otra,Revisión humana,Revisar evolución «creció».,baja
+DER-021,Salud mental,Regular,Reglas. Salud mental. El texto menciona «depresión». Prioridad por «estable».,media
+DER-022,Dermatología,Regular,Reglas. Dermatología. El texto menciona «acné». Prioridad por «leve».,media
+DER-023,Dermatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «erupcion, extensa, fiebre, ampollas, boca».",media
+DER-024,Traumatología,Preferente,Reglas. Traumatología. El texto menciona «rodilla». Prioridad por «bloqueo».,media
+DER-025,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «colon». Prioridad por «estable».,media
+DER-026,Cardiología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «desmayo, palpitaciones».",media
+DER-027,Gastroenterología,Urgente,Reglas. Revisión médica prioritaria. Alarma por «deposiciones negras».,media
+DER-028,Salud mental,Regular,Reglas. Salud mental. El texto menciona «estrés». Prioridad por «leve».,media
+DER-029,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «colon». Prioridad por «estable».,media
+DER-030,Salud mental,Preferente,Reglas. Salud mental. El texto menciona «ánimo bajo». Prioridad por «dificultad para trabajar».,media
+DER-031,Salud mental,Preferente,Reglas. Salud mental. El texto menciona «angustia». Prioridad por «crisis de angustia».,media
+DER-032,Salud mental,Regular,Reglas. Salud mental. El texto menciona «estrés». Prioridad por «leve».,media
+DER-033,Dermatología,Regular,Reglas. Dermatología. El texto menciona «dermatitis». Prioridad por «estable».,media
+DER-034,Gastroenterología,Urgente,Reglas. Revisión médica prioritaria. Alarma por «vomitos con sangre».,media
+DER-035,Traumatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «fractura, expuesta».",media
+DER-036,Otra,Revisión humana,Revisar evolución «creció».,baja
+DER-037,Traumatología,Preferente,Reglas. Traumatología. El texto menciona «rodilla». Prioridad por «bloqueo».,media
+DER-038,Otra,Preferente,Reglas. Otra. El texto menciona «otorrinolaringología». Prioridad por «progresiva».,media
+DER-039,Gastroenterología,Urgente,Reglas. Revisión médica prioritaria. Alarma por «deposiciones negras».,media
+DER-040,Cardiología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «dolor toracico, opresivo, nauseas».",media
+DER-041,Traumatología,Regular,Reglas. Traumatología. El texto menciona «rodilla». Prioridad por «control posoperatorio».,media
+DER-042,Dermatología,Preferente,Reglas. Dermatología. El texto menciona «psoriasis». Prioridad por «no responde».,media
+DER-043,Cardiología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «desmayo, palpitaciones».",media
+DER-044,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «colonoscopía». Prioridad por «tamizaje».,media
+DER-045,Otra,Revisión humana,Falta confirmar estabilidad o control preventivo. «Consulta por miopía y control de la vista; derivar a oftalmología.»,baja
+DER-046,Cardiología,Revisión humana,Reglas. Revisar evolución «nuevo».,baja
+DER-047,Dermatología,Regular,Reglas. Dermatología. El texto menciona «acné». Prioridad por «leve».,media
+DER-048,Cardiología,Preferente,Reglas. Cardiología. El texto menciona «palpitaciones». Prioridad por «palpitaciones frecuentes».,media
+DER-049,Traumatología,Revisión humana,Respaldo. «lumbar» orienta a Traumatología. Prioridad incierta.,baja
+DER-050,Salud mental,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «ideas de quitarse la vida, plan».",media
+DER-051,Gastroenterología,Preferente,Reglas. Gastroenterología. El texto menciona «abdominal». Prioridad por «baja de peso».,media
+DER-052,Otra,Regular,Reglas. Otra. El texto menciona «medicina interna». Prioridad por «control anual».,media
+DER-053,Gastroenterología,Preferente,Reglas. Gastroenterología. El texto menciona «tragar». Prioridad por «progresiva».,media
+DER-054,Gastroenterología,Preferente,Reglas. Gastroenterología. El texto menciona «abdominal». Prioridad por «baja de peso».,media
+DER-055,Traumatología,Preferente,"Dolor lumbar con irradiación a la pierna hace seis semanas, sin pérdida de fuerza",alta
+DER-056,Gastroenterología,Revisión humana,Revisar evolución «creció».,baja
+DER-057,Cardiología,Regular,Reglas. Cardiología. El texto menciona «sin dolor de pecho». Prioridad por «control de rutina».,media
+DER-058,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «reflujo». Prioridad por «ocasional».,media
+DER-059,Cardiología,Regular,Reglas. Cardiología. El texto menciona «hipertensión». Prioridad por «control anual».,media
+DER-060,Dermatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «erupcion, extensa, fiebre, ampollas, boca».",media
+DER-061,Dermatología,Preferente,Reglas. Dermatología. El texto menciona «lunar». Prioridad por «lunar que cambió».,media
+DER-062,Traumatología,Regular,Reglas. Traumatología. El texto menciona «codo». Prioridad por «leve».,media
+DER-063,Cardiología,Regular,Reglas. Cardiología. El texto menciona «hipertensión». Prioridad por «control anual».,media
+DER-064,Salud mental,Regular,"Solicita certificado de aptitud para actividad física, sin síntomas.",alta
+DER-065,Traumatología,Preferente,Reglas. Traumatología. El texto menciona «hombro». Prioridad por «persistente».,media
+DER-066,Salud mental,Preferente,Reglas. Salud mental. El texto menciona «angustia». Prioridad por «crisis de angustia».,media
+DER-067,Traumatología,Revisión humana,Reglas. Revisar evolución «hace dos semanas».,baja
+DER-068,Gastroenterología,Urgente,Reglas. Revisión médica prioritaria. Alarma por «deposiciones negras».,media
+DER-069,Traumatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «fractura, expuesta».",media
+DER-070,Cardiología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «dolor toracico, opresivo, nauseas».",media
+DER-071,Salud mental,Preferente,Reglas. Salud mental. El texto menciona «ánimo bajo». Prioridad por «dificultad para trabajar».,media
+DER-072,Dermatología,Regular,Reglas. Dermatología. El texto menciona «dermatitis». Prioridad por «estable».,media
+DER-073,Dermatología,Revisión humana,Falta confirmar estabilidad o control preventivo. «Evaluación de rinitis alérgica estacional; derivar a inmunología.»,baja
+DER-074,Traumatología,Revisión humana,"Falta confirmar estabilidad o control preventivo. «Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas.»",baja
+DER-075,Traumatología,Revisión humana,Reglas. Revisar evolución «hace dos semanas».,baja
+DER-076,Traumatología,Preferente,Reglas. Traumatología. El texto menciona «rodilla». Prioridad por «bloqueo».,media
+DER-077,Cardiología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «dolor toracico, opresivo, nauseas».",media
+DER-078,Cardiología,Revisión humana,Reglas. Revisar evolución «nuevo».,baja
+DER-079,Otra,Preferente,Reglas. Otra. El texto menciona «otorrinolaringología». Prioridad por «progresiva».,media
+DER-080,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «colonoscopía». Prioridad por «tamizaje».,media
+DER-081,Traumatología,Regular,Reglas. Traumatología. El texto menciona «codo». Prioridad por «leve».,media
+DER-082,Cardiología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «desmayo, palpitaciones».",media
+DER-083,Traumatología,Regular,Reglas. Traumatología. El texto menciona «rodilla». Prioridad por «control posoperatorio».,media
+DER-084,Traumatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «perdida de fuerza, dificultad para controlar la orina».",media
+DER-085,Salud mental,Preferente,Reglas. Salud mental. El texto menciona «angustia». Prioridad por «crisis de angustia».,media
+DER-086,Gastroenterología,Urgente,Reglas. Revisión médica prioritaria. Alarma por «vomitos con sangre».,media
+DER-087,Gastroenterología,Preferente,Reglas. Gastroenterología. El texto menciona «abdominal». Prioridad por «baja de peso».,media
+DER-088,Dermatología,Preferente,Reglas. Dermatología. El texto menciona «psoriasis». Prioridad por «no responde».,media
+DER-089,Traumatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «perdida de fuerza, dificultad para controlar la orina».",media
+DER-090,Dermatología,Preferente,Reglas. Dermatología. El texto menciona «lunar». Prioridad por «lunar que cambió».,media
+DER-091,Cardiología,Revisión humana,Reglas. Revisar evolución «nuevo».,baja
+DER-092,Cardiología,Preferente,Reglas. Cardiología. El texto menciona «hipertensión». Prioridad por «no baja».,media
+DER-093,Traumatología,Revisión humana,"Falta confirmar estabilidad o control preventivo. «Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas.»",baja
+DER-094,Dermatología,Revisión humana,"Falta confirmar estabilidad o control preventivo. «Verrugas en las manos, sin dolor ni sangrado»",baja
+DER-095,Salud mental,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «ideas de quitarse la vida, plan».",media
+DER-096,Traumatología,Revisión humana,Revisar evolución «hace cinco semanas».,baja
+DER-097,Traumatología,Regular,Reglas. Traumatología. El texto menciona «codo». Prioridad por «leve».,media
+DER-098,Traumatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «perdida de fuerza, dificultad para controlar la orina».",media
+DER-099,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «reflujo». Prioridad por «ocasional».,media
+DER-100,Cardiología,Preferente,Reglas. Cardiología. El texto menciona «palpitaciones». Prioridad por «palpitaciones frecuentes».,media
+DER-101,Traumatología,Revisión humana,"Falta confirmar estabilidad o control preventivo. «Dolor de talón al caminar desde hace meses, sin otros síntomas; evaluar plantillas.»",baja
+DER-102,Otra,Regular,Reglas. Otra. El texto menciona «medicina interna». Prioridad por «control anual».,media
+DER-103,Salud mental,Preferente,Reglas. Salud mental. El texto menciona «ánimo bajo». Prioridad por «dificultad para trabajar».,media
+DER-104,Dermatología,Preferente,Reglas. Dermatología. El texto menciona «psoriasis». Prioridad por «no responde».,media
+DER-105,Cardiología,Preferente,Reglas. Cardiología. El texto menciona «hipertensión». Prioridad por «no baja».,media
+DER-106,Salud mental,Regular,"Solicita certificado de aptitud para actividad física, sin síntomas.",alta
+DER-107,Traumatología,Preferente,Reglas. Traumatología. El texto menciona «hombro». Prioridad por «persistente».,media
+DER-108,Dermatología,Regular,Reglas. Dermatología. El texto menciona «acné». Prioridad por «leve».,media
+DER-109,Dermatología,Preferente,Reglas. Dermatología. El texto menciona «lunar». Prioridad por «lunar que cambió».,media
+DER-110,Gastroenterología,Preferente,Reglas. Gastroenterología. El texto menciona «tragar». Prioridad por «progresiva».,media
+DER-111,Otra,Revisión humana,Falta confirmar estabilidad o control preventivo. «Consulta por miopía y control de la vista; derivar a oftalmología.»,baja
+DER-112,Otra,Regular,Reglas. Otra. El texto menciona «medicina interna». Prioridad por «control anual».,media
+DER-113,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «colonoscopía». Prioridad por «tamizaje».,media
+DER-114,Otra,Revisión humana,Falta confirmar estabilidad o control preventivo. «Consulta por miopía y control de la vista; derivar a oftalmología.»,baja
+DER-115,Cardiología,Preferente,Reglas. Cardiología. El texto menciona «palpitaciones». Prioridad por «palpitaciones frecuentes».,media
+DER-116,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «reflujo». Prioridad por «ocasional».,media
+DER-117,Gastroenterología,Regular,Reglas. Gastroenterología. El texto menciona «colon». Prioridad por «estable».,media
+DER-118,Dermatología,Urgente,"Reglas. Revisión médica prioritaria. Alarma por «erupcion, extensa, fiebre, ampollas, boca».",media
+DER-119,Traumatología,Revisión humana,Reglas. Revisar evolución «hace dos semanas».,baja
+DER-120,Cardiología,Preferente,Reglas. Cardiología. El texto menciona «hipertensión». Prioridad por «no baja».,media
