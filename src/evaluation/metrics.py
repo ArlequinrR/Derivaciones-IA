@@ -61,10 +61,15 @@ def report(labels, predictions, name="baseline"):
         for c, row in matrix.items():
             lines.append(f"| {c} | " + " | ".join(map(str, row.values())) + f" | {f1[c]:.4f} |")
     urgent = matrix["Urgente"]
+    preferred = matrix["Preferente"]
     reviews = sum(row[REVIEW] for row in matrix.values())
     covered = len(labels) - reviews
-    lines.extend(["", f"- Urgentes detectadas {urgent['Urgente']}/{sum(urgent.values())}. "
+    lines.extend(["", f"- Sensibilidad de Urgente {urgent['Urgente']}/{sum(urgent.values())}. "
                   f"Urgentes clasificadas como regulares {urgent['Regular']}.",
+                  f"- Urgentes enviadas a revisión {urgent[REVIEW]}. "
+                  f"Falsas alarmas urgentes {sum(row['Urgente'] for k,row in matrix.items() if k != 'Urgente')}.",
+                  f"- Sensibilidad de Preferente {preferred['Preferente']}/{sum(preferred.values())}. "
+                  f"Preferentes como regulares {preferred['Regular']}. En revisión {preferred[REVIEW]}.",
                   f"- Revisiones {reviews}/{len(labels)}. Cobertura {100*covered/len(labels):.1f} %.",
                   f"- Aciertos de prioridad entre casos con propuesta {correct}/{covered}." if covered
                   else "- Todas las derivaciones requieren revisión.",

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "V01",
+    "texto": "En las últimas semanas el lunar del hombro se ha oscurecido y su contorno dejó de ser redondo. No hay dolor.",
+    "urgencia": "Preferente",
+    "fundamento": "Cambios recientes de color y forma en un lunar."
+  },
+  {
+    "id": "V02",
+    "texto": "Mientras esperaba la micro sintió palpitaciones muy rápidas y se desmayó. Ya recuperó la conciencia.",
+    "urgencia": "Urgente",
+    "fundamento": "Desmayo asociado a palpitaciones."
+  },
+  {
+    "id": "V03",
+    "texto": "Solicita constancia de salud para incorporarse a un taller de baile. Niega palpitaciones y desmayos.",
+    "urgencia": "Regular",
+    "fundamento": "Solicitud de certificado sin síntomas de alarma."
+  },
+  {
+    "id": "V04",
+    "texto": "Ha bajado siete kilos en dos meses sin cambiar la alimentación ni el ejercicio. Se desconoce el motivo.",
+    "urgencia": "Preferente",
+    "fundamento": "Pérdida de peso sin causa conocida."
+  },
+  {
+    "id": "V05",
+    "texto": "Tras levantar una caja perdió fuerza en las dos piernas y desde ese momento no logra retener la orina.",
+    "urgencia": "Urgente",
+    "fundamento": "Pérdida de fuerza acompañada de compromiso de esfínteres."
+  },
+  {
+    "id": "V06",
+    "texto": "La derivación menciona un episodio de sangrado. El documento está cortado y no se distingue de dónde provenía ni cuándo ocurrió.",
+    "urgencia": "Revisión humana",
+    "fundamento": "El origen y la temporalidad del sangrado quedan sin aclarar."
+  },
+  {
+    "id": "V07",
+    "texto": "Picazón leve entre los dedos desde el fin de semana. Sin fiebre ni ampollas. Realiza sus tareas habituales.",
+    "urgencia": "Regular",
+    "fundamento": "Molestia localizada leve sin señales de alarma."
+  },
+  {
+    "id": "V08",
+    "texto": "Consulta por dos episodios de vómito con sangre roja esta madrugada. Niega dolor de estómago.",
+    "urgencia": "Urgente",
+    "fundamento": "Sangrado digestivo presente pese a la ausencia de dolor."
+  },
+  {
+    "id": "V09",
+    "texto": "Continúa con dolor en el tobillo después de ocho semanas de rehabilitación y analgésicos. No consigue caminar hasta su trabajo.",
+    "urgencia": "Preferente",
+    "fundamento": "Dolor persistente pese al tratamiento con limitación funcional."
+  },
+  {
+    "id": "V10",
+    "texto": "En la entrevista de hoy refiere que ha pensado en suicidarse y que ya decidió cómo y cuándo hacerlo.",
+    "urgencia": "Urgente",
+    "fundamento": "Ideación suicida con plan definido."
+  },
+  {
+    "id": "V11",
+    "texto": "Seguimiento de presión arterial. Mantiene cifras dentro de la meta desde hace un año, sin cambios del tratamiento ni síntomas nuevos.",
+    "urgencia": "Regular",
+    "fundamento": "Control de una condición estable."
+  },
+  {
+    "id": "V12",
+    "texto": "Cada semana le resulta más difícil tragar alimentos sólidos. Ha empezado a triturar la comida para poder almorzar.",
+    "urgencia": "Preferente",
+    "fundamento": "Dificultad progresiva para tragar."
+  },
+  {
+    "id": "V13",
+    "texto": "La hoja de ingreso consigna que hoy se desmayó al sentir palpitaciones. El informe adjunto indica que estuvo consciente durante todo el episodio.",
+    "urgencia": "Revisión humana",
+    "fundamento": "Los antecedentes discrepan sobre la pérdida de conciencia."
+  },
+  {
+    "id": "V14",
+    "texto": "Desde hace veinte minutos siente una presión intensa en el centro del pecho, está sudando y tiene náuseas.",
+    "urgencia": "Urgente",
+    "fundamento": "Opresión en el pecho con sudoración y náuseas."
+  },
+  {
+    "id": "V15",
+    "texto": "Acude para coordinar el tamizaje de cáncer de colon por edad. No refiere sangrado digestivo ni pérdida de peso.",
+    "urgencia": "Regular",
+    "fundamento": "Solicitud preventiva con síntomas de alarma negados."
+  },
+  {
+    "id": "V16",
+    "texto": "Hipertensión en tratamiento. Los controles en casa y en consulta siguen por encima de la meta pese al último ajuste de dosis.",
+    "urgencia": "Preferente",
+    "fundamento": "Hipertensión sin control pese al ajuste del tratamiento."
+  }
+]

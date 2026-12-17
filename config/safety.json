@@ -1,12 +1,12 @@
 {
   "dolor_toracico": {
-    "dolor": "dolor (?:de pecho|toracico|en el pecho|precordial)|opresion (?:toracica|en el pecho)",
-    "opresion": "opresiv[oa]|opresion|apretado",
+    "dolor": "(?:dolor|molestia|presion|opresion|peso) (?:opresiv[oa] |intens[oa] )?(?:(?:de|en) (?:el )?)?(?:pecho|torax|toracic[oa]|precordial)",
+    "opresion": "opresiv[oa]|opresion|presion (?:toracica|en el pecho)|apretad[oa]|peso en el pecho",
     "acompanante": "sudor(?:acion| frio)?|nauseas?|disnea|falta de aire|vomitos?|mareos?|palpitaciones|sintomas(?: asociados| acompanantes)?"
   },
   "sincope": {
-    "desmayo": "desmayos?|se desmayo|sincope|perdida de (?:la )?conciencia",
-    "palpitaciones": "palpitaciones|latidos acelerados"
+    "desmayo": "desmayos?|se desmayo|sincope|(?:perdida de|perdio|pierde) (?:la |el )?(?:consciencia|conciencia|conocimiento)|se desvanecio",
+    "palpitaciones": "palpitaciones|(?:latidos|pulso|corazon) (?:(?!(?:no|ni|sin|niega|pero|y|con)\\b)\\w+ ){0,4}(?:acelerad[oa]s?|rapid[oa]s?|a mil)|taquicardia"
   },
   "sangrado_digestivo": {
     "sangrado": "(?:sangrado|hemorragia) digestiv[oa]|hematemesis|melenas?|(?:heces|deposiciones) (?:negras|con sangre)|sangre en (?:las )?(?:heces|deposiciones|vomito)|vomit(?:a|o|os|ando) (?:con )?sangre|rectorragia|hematoquecia"
@@ -16,8 +16,8 @@
     "esfinteres": "incontinencia|retencion urinaria|(?:compromiso|perdida de control|alteracion) de (?:los )?esfinteres|(?:dificultad para controlar|no controla|no puede controlar) (?:la orina|los esfinteres|las deposiciones)"
   },
   "fractura": {
-    "fractura": "fracturas?",
-    "exposicion": "expuest[ao]s?|abiert[ao]s?|hueso visible"
+    "fractura": "fracturas?|rotura (?:de hueso|osea)|hueso (?:roto|fracturado)",
+    "exposicion": "expuest[ao]s?|abiert[ao]s?|hueso (?:visible|a la vista|sobresale)|exposicion osea"
   },
   "riesgo_suicida": {
     "ideacion": "ideas? (?:de )?(?:suicidio|suicidas?|quitarse la vida|hacerse dano|matarse)|ideacion suicida|(?:quiere|piensa en|planea) (?:quitarse la vida|suicidarse|matarse)|suicidio|suicida",
@@ -25,7 +25,7 @@
   },
   "erupcion": {
     "erupcion": "erupcion|exantema|rash",
-    "extension": "extens[oa]|generalizad[oa]|todo el cuerpo",
+    "extension": "extens[oa]|generalizad[oa]|difus[oa]|diseminad[oa]|todo el cuerpo|(?:tronco|torax) y (?:las |los )?(?:cuatro )?(?:extremidades|miembros)",
     "fiebre": "fiebre|febril",
     "ampollas": "ampollas?|vesiculas?",
     "mucosas": "mucosas?|boca|oral(?:es)?|labios"

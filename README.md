@@ -8,13 +8,21 @@ Propone especialidad, urgencia, evidencia y confianza para la gestora de derivac
 |---|---:|---:|---:|---:|
 | [Baseline](reports/baseline.md) | 97,37 % | 89,75 % | 8/8 | 1 |
 | [Qwen en todas las filas con reglas](reports/qwen-directo.md) | 83,07 % | 74,24 % | 8/8 | 10 |
-| [Híbrido selectivo](reports/hibrido.md) | 94,24 % | 93,44 % | 8/8 | 3 |
+| [Híbrido anterior](reports/hibrido.md) | 94,24 % | 93,44 % | 8/8 | 3 |
+| [Híbrido actual](reports/prioridad.md) | 94,24 % | 90,62 % | 8/8 | 0 |
 
-Se eligió la consulta selectiva por su mayor F1 de prioridad y menor uso de cómputo frente a consultar siempre. En el lote de 120, las reglas resolvieron 99 casos, se aceptaron 20 respuestas de Qwen y una requirió respaldo. La etiqueta de revisión pasó de 21 a 1. Las alarmas siguen requiriendo atención humana.
+**Criterio de decisión.** Primero medimos la sensibilidad de urgentes y los descensos de prioridad. Una revisión no cuenta como detección. Después comparamos falsas alarmas, carga de revisión y F1 macro. El motor amplía las variantes lingüísticas de las señales de la guía. El [control de prioridad](src/hybrid/priority.py) exige indicios de estabilidad o prevención para aceptar una propuesta Regular del modelo. Ante evolución incierta solicita revisión, incluso si la regla simple proponía Regular.
 
-El híbrido pierde precisión de destino frente al baseline y rebaja tres prioridades preferentes. En DER-036, la cita incluye el crecimiento del bocio, pero el modelo asignó Regular. En DER-046, las reglas privilegiaron la ausencia de síntomas sobre la novedad del hallazgo. En DER-096, el modelo citó cinco semanas de dolor irradiado y tampoco priorizó la consulta. La evidencia textual permite detectar estos errores.
+En las 40 referencias se mantienen 8/8 urgentes sin falsas alarmas y 11/14 preferentes. Las tres preferentes antes rebajadas pasan a revisión. El costo son cinco revisiones adicionales de casos regulares. Hay 8/40 revisiones y 32/32 aciertos de prioridad entre decisiones automáticas. En las 120 filas la revisión aumenta de 1 a 23. Se consultó Qwen 21 veces y se usó el respaldo una vez.
 
-En [robustez](reports/hibrido-robustez.md), acertó 9/18 decisiones frente a 5/18 del baseline. Derivó las cuatro urgencias a revisión sin identificarlas como urgentes. Solo solicitó 4 de las 6 revisiones esperadas. La mejora agregada no demuestra seguridad clínica.
+**Errores y límites.** En DER-036, el crecimiento se interpretó antes como compatible con prioridad regular. En DER-046, «sin síntomas» ocultó un hallazgo nuevo. En DER-096, el modelo omitió la duración del dolor. La nueva política conserva estos tres casos para revisión. Persisten dos errores de destino, DER-018 y DER-106. La [auditoría previa](reports/auditoria.md) documenta el diagnóstico original.
+
+| Evaluación separada | Recall urgente anterior → actual | Preferente → Regular anterior → actual | Revisiones anterior → actual |
+|---|---|---|---|
+| [Robustez conocida, 18 casos](reports/prioridad-robustez.md) | 0/4 → 3/4 | 1 → 1 | 10 → 10 |
+| [Validación reservada, 16 casos](reports/validacion-v2.md) | 2/5 → 2/5 | 1 → 0 | 5 → 7 |
+
+Las reglas se diseñaron con conocimiento de los fallos de la primera batería. Por eso se reservaron [16 notas nuevas](tests/fixtures/validacion_v2.json) con referencias sintéticas independientes antes de evaluar ambas versiones con el mismo modelo y prompt. En esta segunda batería tres urgentes pasaron a revisión y una duda se marcó como urgente. No hay evidencia de mejora general del recall. No se ajustaron reglas tras observar esas predicciones.
 
 ## Reproducir con Docker Compose
 
@@ -37,14 +45,15 @@ docker compose run --rm --no-deps app python -m unittest discover -s tests
 docker compose run --rm --no-deps app python -m tests.test_acceptance
 docker compose run --rm --no-deps app python -m src.evaluation.metrics --hibrido
 docker compose run --rm --no-deps app python -m src.evaluation.robustness --hibrido
+docker compose run --rm --no-deps app python -m src.evaluation.validation
 docker compose down
 ```
 
-La primera orden ejecuta pruebas sin red. La segunda valida el CSV generado. La tercera crea `evaluacion.md` sobre 40 referencias. La cuarta vuelve a consultar a Ollama para generar `robustez.md` sobre 18 casos separados. Ambos informes quedan junto al CSV. El volumen de modelos se conserva al detener los servicios.
+La primera orden ejecuta pruebas sin red. La segunda valida el CSV generado. La tercera crea `evaluacion.md` sobre 40 referencias. La cuarta vuelve a consultar a Ollama para generar `robustez.md` sobre 18 casos separados. La quinta evalúa los 16 casos reservados y escribe validacion.md. Los informes quedan junto al CSV. El volumen de modelos se conserva al detener los servicios.
 
 ## Diseño del híbrido
 
-- **Consulta selectiva.** El motor de seguridad conserva las alarmas y las revisiones obligatorias. Si el baseline ya propone una prioridad, se conserva. Estas filas llevan «Reglas.» en la explicación. Solo se consulta Qwen cuando el baseline se abstiene y el motor permite continuar. Esto reduce el tiempo de CPU y evita que el modelo rebaje prioridades ya detectadas. También conserva posibles errores del baseline.
+- **Consulta selectiva.** El motor de seguridad conserva las alarmas y las revisiones obligatorias. Las prioridades del baseline pasan por el control de prioridad antes de aceptarse. Estas filas llevan «Reglas.» en la explicación. Solo se consulta Qwen cuando el baseline se abstiene y el motor permite continuar. Esto reduce el tiempo de CPU y evita que el modelo rebaje prioridades ya detectadas. También conserva posibles errores del baseline.
 - **Privacidad.** La aplicación anonimiza antes de enviar solo el texto a Ollama. El contenedor de inferencia no monta los datos, no publica puertos y desactiva las funciones de nube. Los datos ficticios se montan en modo lectura. Los pesos se guardan fuera de Git.
 - **Portabilidad.** Python 3.13.12 y Ollama 0.15.6. Qwen3 4B Instruct 2507 Q4_K_M de 2,5 GB, ID observado `0edcdef34593`. Temperatura 0 y semilla 42 reducen variabilidad. La cuantización y el hardware pueden afectar resultados. Costo de API por derivación de US$0, sin incluir infraestructura ni electricidad.
 - **Generalización.** El [prompt](config/prompt.txt) usa la guía ficticia sin ejemplos de evaluación, etiquetas, ajuste de pesos ni excepciones por ID. La confianza es cualitativa. Una confianza baja requiere revisión.
@@ -53,7 +62,7 @@ La primera orden ejecuta pruebas sin red. La segunda valida el CSV generado. La 
 
 ## Cómo interpretar la comparación
 
-La primera ejecución (`e4c92ba`) restringía las categorías en el esquema JSON, pero solo mencionaba «Otra» en la instrucción de especialidad. Asignó esa categoría a 83 de 120 casos. Obtuvo F1 macro de 0,3627 en especialidad y 0,8704 en urgencia, con 15 respaldos. Se hizo una revisión general del prompt para definir los seis destinos y explicar cuándo abstenerse. El resultado final es una evaluación de desarrollo, porque se observaron métricas previas de los mismos casos. Las reglas, el baseline y los 18 casos permanecieron fijos.
+La primera ejecución (`e4c92ba`) restringía las categorías en el esquema JSON, pero solo mencionaba «Otra» en la instrucción de especialidad. Asignó esa categoría a 83 de 120 casos. Obtuvo F1 macro de 0,3627 en especialidad y 0,8704 en urgencia, con 15 respaldos. Se hizo una revisión general del prompt para definir los seis destinos y explicar cuándo abstenerse. El resultado final es una evaluación de desarrollo, porque se observaron métricas previas de los mismos casos. En esa comparación inicial se mantuvieron fijos el baseline y los 18 casos.
 
 ## Motor de seguridad
 
@@ -122,4 +131,4 @@ Ejecutar `python -m src.evaluation.robustness` para regenerar el [informe separa
 
 Tres ejemplos por grupo permiten localizar debilidades. En los 12 casos con prioridad definida hubo 11 abstenciones y una falsa alarma por negación distante (R07). Los cuatro urgentes pasaron a revisión. En los seis casos de incertidumbre se pidió revisión cinco veces. En R12 la regla tomó «desmayo» como confirmado pese a la contradicción. Los aciertos en R10 y R11 tampoco prueban comprensión de la contradicción, pues el baseline declaró que faltaban indicios.
 
-Las 16 revisiones sobre 18 muestran el costo operativo de la abstención. Para comparar con el híbrido, medir por separado aciertos de prioridad, revisiones pertinentes y errores críticos sobre los mismos casos, sin incorporar frases específicas al vocabulario.
+Las 16 revisiones sobre 18 muestran el costo operativo de la abstención. Los resultados anteriores del híbrido se conservan en [robustez inicial](reports/hibrido-robustez.md).

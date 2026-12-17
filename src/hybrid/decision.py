@@ -2,6 +2,7 @@
 
 from src.baseline import classify
 from src.hybrid.llm import ModelError, propose
+from src.hybrid.priority import priority_guard
 from src.hybrid.safety import SafetyAssessment, assess
 from src.preprocessing import anonymize
 
@@ -31,13 +32,28 @@ def predict_guarded(derivacion_id: str, texto: str) -> dict[str, str]:
     return {"derivacion_id": derivacion_id, **enforce(classify(clean), safety)}
 
 
+def protect_priority(result, text, *, from_model=False):
+    """Prevenir rebajas. Una señal de evolución aislada no fija prioridad."""
+    if result["urgencia"] in ("Urgente", "Revisión humana"):
+        return result
+    action, evidence = priority_guard(text)
+    if result["urgencia"] == "Regular" and action == "prefer":
+        return {**result, "urgencia": "Preferente", "explicacion": evidence, "confianza": "media"}
+    if result["urgencia"] == "Regular" and (action == "review" or (from_model and action != "stable")):
+        if not evidence:
+            fragment = " ".join(result["explicacion"].split()[:21])
+            evidence = f"Falta confirmar estabilidad o control preventivo. «{fragment}»"
+        return {**result, "urgencia": "Revisión humana", "confianza": "baja", "explicacion": evidence}
+    return result
+
+
 def predict_hybrid(derivacion_id: str, texto: str) -> dict[str, str]:
     clean = anonymize(texto or "")
     safety = assess(clean)
     base = classify(clean)
     # No delegar una prioridad ya resuelta ni una revisión obligatoria al LLM.
     if base["urgencia"] != "Revisión humana" or safety.action != "pass":
-        result = enforce(base, safety)
+        result = protect_priority(enforce(base, safety), clean)
         result["explicacion"] = "Reglas. " + " ".join(result["explicacion"].split()[:29])
         return {"derivacion_id": derivacion_id, **result}
     try:
@@ -50,5 +66,5 @@ def predict_hybrid(derivacion_id: str, texto: str) -> dict[str, str]:
             proposal["urgencia"] = "Revisión humana"
         if proposal["urgencia"] == "Revisión humana":
             proposal["confianza"] = "baja"
-        result = enforce(proposal, safety)
+        result = protect_priority(enforce(proposal, safety), clean, from_model=True)
     return {"derivacion_id": derivacion_id, **result}

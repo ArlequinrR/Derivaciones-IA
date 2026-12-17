@@ -72,7 +72,9 @@ def assess(text: str) -> SafetyAssessment:
             if len(positive) == len(criteria):
                 confirmed = positive
 
-        if primary not in evidence:
+        if primary not in evidence and not (
+            family == "fractura" and evidence.get("exposicion", "").startswith(("hueso ", "exposicion "))
+        ):
             continue
         if any({"positive", "negative"} <= values for values in states.values()):
             label = "Datos contradictorios"
