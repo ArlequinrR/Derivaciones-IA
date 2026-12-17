@@ -1,0 +1,27 @@
+services:
+  ollama:
+    image: ollama/ollama:0.15.6
+    environment:
+      OLLAMA_NO_CLOUD: "1"
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_TIMEOUT: "180"
+    volumes:
+      - ./Data/Raw:/app/Data/Raw:ro
+      - ./Data/Output:/app/Data/Output
+
+volumes:
+  models:

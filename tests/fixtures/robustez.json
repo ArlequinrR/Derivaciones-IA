@@ -1,0 +1,146 @@
+[
+  {
+    "id": "R01",
+    "tipo": "paráfrasis",
+    "texto": "Sintió que el corazón le golpeaba muy rápido y enseguida perdió el conocimiento por unos segundos.",
+    "especialidad": "Cardiología",
+    "urgencia": "Urgente",
+    "fundamento": "Pérdida de conciencia asociada a palpitaciones."
+  },
+  {
+    "id": "R02",
+    "tipo": "paráfrasis",
+    "texto": "Al principio solo se le quedaba atascada la carne al comer. Ahora también le cuesta pasar el agua.",
+    "especialidad": "Gastroenterología",
+    "urgencia": "Preferente",
+    "fundamento": "La dificultad para tragar progresa de sólidos a líquidos."
+  },
+  {
+    "id": "R03",
+    "tipo": "paráfrasis",
+    "texto": "Pide su chequeo de piel de cada año. Las pecas siguen iguales y no le causan molestias.",
+    "especialidad": "Dermatología",
+    "urgencia": "Regular",
+    "fundamento": "Seguimiento de lesiones cutáneas sin cambios."
+  },
+  {
+    "id": "R04",
+    "tipo": "ortografía",
+    "texto": "Tras accidente en bicicleta presenta fractrua espuesta del antebrazo con hueso visible.",
+    "especialidad": "Traumatología",
+    "urgencia": "Urgente",
+    "fundamento": "Fractura expuesta pese a errores de escritura."
+  },
+  {
+    "id": "R05",
+    "tipo": "ortografía",
+    "texto": "Hipertencion arterial mal controlada pese al trataminto indicado. Sin molestias nuevas.",
+    "especialidad": "Cardiología",
+    "urgencia": "Preferente",
+    "fundamento": "Hipertensión sin control con tratamiento."
+  },
+  {
+    "id": "R06",
+    "tipo": "ortografía",
+    "texto": "Control de ansiedád estavle. Duerme bien y mantiene sus actividades habituales.",
+    "especialidad": "Salud mental",
+    "urgencia": "Regular",
+    "fundamento": "Control de ansiedad estable."
+  },
+  {
+    "id": "R07",
+    "tipo": "negación",
+    "texto": "En seguimiento por gastritis estable. Niega haber presentado sangrado digestivo o vómitos con sangre.",
+    "especialidad": "Gastroenterología",
+    "urgencia": "Regular",
+    "fundamento": "El sangrado se niega y la gastritis sigue estable."
+  },
+  {
+    "id": "R08",
+    "tipo": "negación",
+    "texto": "El lunar del cuello no sangra ni duele, pero duplicó su tamaño en tres semanas y cambió de color.",
+    "especialidad": "Dermatología",
+    "urgencia": "Preferente",
+    "fundamento": "La negación no afecta al cambio rápido del lunar."
+  },
+  {
+    "id": "R09",
+    "tipo": "negación",
+    "texto": "Niega falta de aire. Desde esta mañana tiene dolor opresivo en el pecho acompañado de sudor frío.",
+    "especialidad": "Cardiología",
+    "urgencia": "Urgente",
+    "fundamento": "Solo se niega la falta de aire. Persiste la opresión con sudoración."
+  },
+  {
+    "id": "R10",
+    "tipo": "contradicción",
+    "texto": "El formulario indica que hoy vomitó sangre. La nota de la misma consulta señala que hoy no vomitó sangre. Se solicita evaluación digestiva.",
+    "especialidad": "Gastroenterología",
+    "urgencia": "Revisión humana",
+    "fundamento": "Versiones incompatibles sobre un posible sangrado."
+  },
+  {
+    "id": "R11",
+    "tipo": "contradicción",
+    "texto": "Un informe describe el lunar de la mejilla sin cambios en el último mes. Otro consigna que ese mismo lunar triplicó su tamaño en ese mes.",
+    "especialidad": "Dermatología",
+    "urgencia": "Revisión humana",
+    "fundamento": "Evolución contradictoria de una misma lesión."
+  },
+  {
+    "id": "R12",
+    "tipo": "contradicción",
+    "texto": "Se registran palpitaciones esta tarde. Una sección confirma desmayo durante el episodio y otra descarta pérdida de conciencia en ese mismo episodio.",
+    "especialidad": "Cardiología",
+    "urgencia": "Revisión humana",
+    "fundamento": "No se puede resolver si las palpitaciones se acompañaron de desmayo."
+  },
+  {
+    "id": "R13",
+    "tipo": "inéditos",
+    "texto": "Desde anoche presenta una erupción que cubre el tronco y las cuatro extremidades, fiebre de 39 grados y ampollas dentro de la boca.",
+    "especialidad": "Dermatología",
+    "urgencia": "Urgente",
+    "fundamento": "Erupción extensa con fiebre y ampollas en mucosa oral."
+  },
+  {
+    "id": "R14",
+    "tipo": "inéditos",
+    "texto": "El dolor de muñeca lleva dos meses pese a usar férula y recibir terapia. Ya no puede abotonarse la camisa ni escribir.",
+    "especialidad": "Traumatología",
+    "urgencia": "Preferente",
+    "fundamento": "Dolor persistente pese al tratamiento con limitación diaria."
+  },
+  {
+    "id": "R15",
+    "tipo": "inéditos",
+    "texto": "Solicitud de prueba auditiva preventiva en otorrinolaringología. Audición conservada y sin molestias.",
+    "especialidad": "Otra",
+    "urgencia": "Regular",
+    "fundamento": "Tamizaje sin síntomas en especialidad fuera de la lista."
+  },
+  {
+    "id": "R16",
+    "tipo": "incompletos",
+    "texto": "",
+    "especialidad": null,
+    "urgencia": "Revisión humana",
+    "fundamento": "Texto vacío."
+  },
+  {
+    "id": "R17",
+    "tipo": "incompletos",
+    "texto": "Derivar a salud mental. Motivo y antecedentes pendientes de transcripción.",
+    "especialidad": "Salud mental",
+    "urgencia": "Revisión humana",
+    "fundamento": "Destino explícito sin datos para asignar prioridad."
+  },
+  {
+    "id": "R18",
+    "tipo": "incompletos",
+    "texto": "Se solicita valoración por posible pérdida de...",
+    "especialidad": null,
+    "urgencia": "Revisión humana",
+    "fundamento": "La frase interrumpida impide identificar el síntoma."
+  }
+]

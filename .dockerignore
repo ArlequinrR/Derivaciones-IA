@@ -1,0 +1,7 @@
+*
+!main.py
+!src/
+!tests/
+!config/
+**/__pycache__
+**/*.pyc

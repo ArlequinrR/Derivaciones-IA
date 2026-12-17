@@ -1,0 +1,15 @@
+{
+  "especialidad": {
+    "Cardiología": ["cardiología", "dolor de pecho", "dolor torácico", "palpitaciones", "hipertensión", "soplo cardíaco", "infarto", "electrocardiograma", "ecocardiograma"],
+    "Traumatología": ["traumatología", "fractura", "esguince", "tobillo", "rodilla", "menisco", "hombro", "talón", "lumbar", "codo", "tibia"],
+    "Dermatología": ["dermatología", "acné", "dermatitis", "erupción", "lunar", "psoriasis", "verrugas"],
+    "Gastroenterología": ["gastroenterología", "colon", "colonoscopía", "reflujo", "abdominal", "tragar", "digestivo", "deposiciones", "vómitos", "hematemesis", "melena"],
+    "Salud mental": ["salud mental", "ánimo bajo", "depresión", "angustia", "estrés", "suicidio", "suicida", "quitarse la vida", "hacerse daño"],
+    "Otra": ["endocrinología", "inmunología", "otorrinolaringología", "medicina interna", "oftalmología"]
+  },
+  "urgencia": {
+    "Urgente": ["dolor torácico opresivo", "dolor de pecho opresivo", "desmayo", "desmayos", "sangrado digestivo", "vómitos con sangre", "deposiciones negras", "hematemesis", "melena", "pérdida de fuerza", "fractura expuesta", "ideas de suicidio", "ideación suicida", "ideas de quitarse la vida", "erupción extensa"],
+    "Preferente": ["persistente", "sin mejoría", "no responde", "no baja", "sin control", "progresiva", "baja de peso", "lunar que cambió", "dificultad para trabajar", "bloqueo", "crisis de angustia", "creció", "palpitaciones frecuentes"],
+    "Regular": ["estable", "bien controlada", "sin síntomas", "control de rutina", "control anual", "control posoperatorio", "tamizaje", "certificado", "leve", "mejora", "ocasional"]
+  }
+}

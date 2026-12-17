@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+*.log
+Data/Processed/*
+!Data/Processed/.gitkeep
+Data/Output/*
+!Data/Output/.gitkeep

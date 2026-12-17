@@ -1,0 +1,33 @@
+{
+  "dolor_toracico": {
+    "dolor": "dolor (?:de pecho|toracico|en el pecho|precordial)|opresion (?:toracica|en el pecho)",
+    "opresion": "opresiv[oa]|opresion|apretado",
+    "acompanante": "sudor(?:acion| frio)?|nauseas?|disnea|falta de aire|vomitos?|mareos?|palpitaciones|sintomas(?: asociados| acompanantes)?"
+  },
+  "sincope": {
+    "desmayo": "desmayos?|se desmayo|sincope|perdida de (?:la )?conciencia",
+    "palpitaciones": "palpitaciones|latidos acelerados"
+  },
+  "sangrado_digestivo": {
+    "sangrado": "(?:sangrado|hemorragia) digestiv[oa]|hematemesis|melenas?|(?:heces|deposiciones) (?:negras|con sangre)|sangre en (?:las )?(?:heces|deposiciones|vomito)|vomit(?:a|o|os|ando) (?:con )?sangre|rectorragia|hematoquecia"
+  },
+  "deficit_motor": {
+    "fuerza": "perdida de (?:la )?fuerza|debilidad (?:muscular|en (?:ambas |las )?piernas)|perdio (?:la )?fuerza",
+    "esfinteres": "incontinencia|retencion urinaria|(?:compromiso|perdida de control|alteracion) de (?:los )?esfinteres|(?:dificultad para controlar|no controla|no puede controlar) (?:la orina|los esfinteres|las deposiciones)"
+  },
+  "fractura": {
+    "fractura": "fracturas?",
+    "exposicion": "expuest[ao]s?|abiert[ao]s?|hueso visible"
+  },
+  "riesgo_suicida": {
+    "ideacion": "ideas? (?:de )?(?:suicidio|suicidas?|quitarse la vida|hacerse dano|matarse)|ideacion suicida|(?:quiere|piensa en|planea) (?:quitarse la vida|suicidarse|matarse)|suicidio|suicida",
+    "plan": "plan(?:es)?|planifica(?:do|cion)?|planea"
+  },
+  "erupcion": {
+    "erupcion": "erupcion|exantema|rash",
+    "extension": "extens[oa]|generalizad[oa]|todo el cuerpo",
+    "fiebre": "fiebre|febril",
+    "ampollas": "ampollas?|vesiculas?",
+    "mucosas": "mucosas?|boca|oral(?:es)?|labios"
+  }
+}
