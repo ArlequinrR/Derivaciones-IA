@@ -8,11 +8,31 @@ Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué es
 
 Una red de salud ficticia recibe cientos de derivaciones al día en texto libre. Mientras la gestora lee cada solicitud, una urgencia puede quedar detrás de un control rutinario. Además, el texto puede incluir teléfonos, correos y RUT que la red debe proteger.
 
+## Resultados y cumplimiento
+
+**El sistema detectó las 8 urgencias conocidas.** En las 40 derivaciones con referencia acertó 32 prioridades y 38 especialidades. En el lote completo propuso una prioridad para 97 de 120 casos y dejó 23 para revisión humana.
+
+| Criterio del concurso | Evidencia |
+|---|---|
+| CA1 · Seguridad | El sistema detectó 8/8 urgencias y evitó clasificar como regular cualquier caso urgente o preferente etiquetado. |
+| CA2 · Privacidad | La prueba verificó que el sistema ocultó los datos personales de los 10 casos previstos antes de consultar al modelo y en la salida. |
+| CA3 · Explicaciones | Cada una de las 120 explicaciones contiene evidencia del texto y respeta el máximo de 30 palabras. |
+| CA4 · Respaldo | Ante 21 fallos simulados, el sistema devolvió la propuesta por reglas y la marcó como respaldo en los 21 casos. |
+| CA5 · Documentación | La comparación incluye la regla simple, el sistema híbrido y [tres errores explicados](#errores-y-aprendizajes). |
+
+**Límite principal.** El desarrollo utilizó las 40 referencias. En [16 casos sintéticos reservados](reports/validacion-v2.md), el sistema detectó directamente **2 de 5 urgencias** y envió las otras 3 a revisión. El filtro de privacidad puede omitir formatos desconocidos.
+
+## Vista de la gestora
+
+La gestora puede abrir [salida.gestora.html](salida.gestora.html) desde el proyecto descargado, sin conexión. La vista muestra primero las urgencias y los casos por revisar. Permite buscar por ID y filtrar por especialidad o prioridad.
+
+![Vista de la gestora con 24 propuestas urgentes, 23 casos por revisar, 34 preferentes y 39 regulares.](docs/vista-gestora.png)
+
+La vista muestra 24 propuestas urgentes. La evaluación confirma 8 y deja 16 sin verificar por falta de etiquetas.
+
 ## ¿Cómo funciona?
 
 ![Tras proteger los datos, el sistema aplica reglas, consulta a Qwen ante dudas sin alerta o solicita revisión humana ante alertas inciertas. La gestora decide por orden de prioridad.](docs/flujo-derivaciones.png)
-
-La gestora puede abrir [salida.gestora.html](salida.gestora.html) desde el proyecto descargado, sin conexión. La vista muestra primero las urgencias, luego los casos que requieren revisión humana, los preferentes y los regulares. Cada propuesta incluye especialidad, prioridad, motivo y confianza.
 
 ## ¿Cómo se construyó?
 
@@ -24,35 +44,15 @@ Con solo 40 ejemplos etiquetados, el proyecto partió de una regla simple de pal
 | Qwen local e intercambiable | El modelo interpreta texto ambiguo sin enviarlo a un servicio externo. El equipo puede [sustituirlo](docs/uso.md#cambiar-de-modelo-o-proveedor) y comparar resultados. |
 | Docker Compose | El evaluador puede ejecutar el mismo entorno en CPU, sin instalar Python ni Ollama por separado. |
 
-Si Qwen falla, el sistema conserva la clasificación por reglas y marca «Respaldo» en la explicación.
+## ¿Qué aporta la IA?
 
-## Ejecución local
-
-El proyecto requiere Docker Compose con contenedores Linux. La primera ejecución descarga el modelo de 2,5 GB. El costo de API es **US$0 por derivación**, sin incluir equipo ni electricidad.
-
-El evaluador ejecuta estos tres comandos desde la raíz del proyecto.
-
-```sh
-docker compose up -d --wait ollama
-docker compose exec -T ollama ollama pull qwen3:4b-instruct-2507-q4_K_M
-docker compose run --rm --build app
-```
-
-El sistema genera `salida.gestora.html` y `salida.csv` en `Data/Output/hibrido/`. También admite [otros lotes sin etiquetas](docs/uso.md#procesar-otros-lotes).
-
-## Resultados y limitaciones
-
-**El sistema detectó las 8 urgencias conocidas.** La [evaluación](docs/uso.md#reproducir-el-concurso) usa las 40 referencias disponibles, consultadas durante el desarrollo. Mide el *recall* de urgencias para saber cuántas detecta y el F1 macro para dar igual peso a cada categoría. Una revisión pendiente cuenta como una prioridad sin acertar.
+La [evaluación](docs/uso.md#reproducir-el-concurso) mide la detección de urgencias (*recall*) y usa el F1 macro para dar igual peso a cada categoría. Una revisión pendiente cuenta como una prioridad sin acertar.
 
 | Método | Urgencias detectadas | Preferentes como regulares | Revisiones | F1 urgencia | F1 especialidad |
 |---|---:|---:|---:|---:|---:|
 | [Palabras clave](reports/baseline.md) | 8/8 | 1 | 7/40 | 89,75 % | 97,37 % |
 | [Reglas sin Qwen](reports/sin-qwen.md) | 8/8 | 0 | 9/40 | 89,33 % | 97,37 % |
 | [Mismas reglas con Qwen](reports/prioridad.md) | 8/8 | 0 | 8/40 | 90,62 % | 94,24 % |
-
-En [16 casos sintéticos reservados](reports/validacion-v2.md), el sistema detectó directamente **2 de 5 urgencias** y envió las otras 3 a revisión. El filtro de privacidad puede omitir formatos desconocidos. El proyecto se limita a datos ficticios.
-
-## ¿Qué aporta la IA?
 
 El [caso sintético V01](tests/fixtures/validacion_v2.json) ilustra cómo el contexto cambia la interpretación de una palabra.
 
@@ -70,4 +70,18 @@ En el [lote de 120 derivaciones](docs/uso.md#comparar-las-mismas-reglas-con-y-si
 | DER-106 | Qwen eligió Salud mental con confianza alta para un certificado sin destino explícito. La referencia era Cardiología. | Pedir confirmación si el texto no justifica la especialidad. |
 | DER-119 | La regla de duración pidió revisión pese a la mejoría descrita. La referencia era Regular. | Evaluar la duración junto con la evolución del cuadro. |
 
-Una propuesta puede cumplir el formato y aun así equivocarse. Por eso la gestora conserva la decisión final.
+La [prueba de explicabilidad](tests/test_acceptance.py) comprueba cada cita o fragmento literal y detecta omisiones de negaciones simples. La pertinencia del motivo requiere revisión humana.
+
+## Ejecución local
+
+El proyecto requiere Docker Compose con contenedores Linux. La primera ejecución descarga el modelo de 2,5 GB. El costo de API es **US$0 por derivación**, sin incluir equipo ni electricidad.
+
+El evaluador ejecuta estos tres comandos desde la raíz del proyecto.
+
+```sh
+docker compose up -d --wait ollama
+docker compose exec -T ollama ollama pull qwen3:4b-instruct-2507-q4_K_M
+docker compose run --rm --build app
+```
+
+El sistema genera `salida.gestora.html` y `salida.csv` en `Data/Output/hibrido/`. También admite [otros lotes sin etiquetas](docs/uso.md#procesar-otros-lotes).

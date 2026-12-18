@@ -29,6 +29,50 @@ def fold(text):
                    if not unicodedata.combining(c))
 
 
+def has_evidence(reason, text):
+    """Comprueba el respaldo textual de cada cita, no la validez clínica."""
+    source = re.findall(r"\w+", fold(text))
+    quotes = re.findall(r"«([^«»]*)»", reason)
+    if reason.count("«") != len(quotes) or reason.count("»") != len(quotes):
+        return False
+    # Las alarmas enumeran indicios separados. La IA también puede devolver
+    # directamente un fragmento literal, sin comillas.
+    if quotes and "alarma" in fold(reason.split("«", 1)[0]):
+        quotes = [part for quote in quotes for part in quote.split(",")]
+    generic = set("de la el las los un una por para con sin no desde se al y en "
+                  "paciente derivacion atencion primaria consulta solicita evaluacion "
+                  "medica antecedentes adjunta adjuntan".split())
+    for quote in quotes or [reason]:
+        words = re.findall(r"\w+", fold(quote))
+        if not set(words) - generic or (not quotes and len(words) < 2):
+            return False
+        # No aceptar «fiebre» como cita afirmativa de «niega fiebre».
+        if not any(source[i:i + len(words)] == words
+                   and (i == 0 or source[i - 1] not in {"sin", "niega", "no"})
+                   and source[max(0, i - 2):i] not in (["no", "hay"], ["no", "presenta"])
+                   for i in range(len(source))):
+            return False
+    return True
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_grounded_fragments(self):
+        self.assertTrue(has_evidence("Alarma por «visión borrosa, mareo».",
+                                     "Mareo intenso y visión borrosa."))
+        self.assertTrue(has_evidence("Sin FIEBRE, desde ayer.", "Sin fiebre desde ayer."))
+        self.assertTrue(has_evidence("Indicio «ronquera».", "Refiere ronquera."))
+
+    def test_unsupported_fragments(self):
+        text = "Derivación desde atención primaria. Niega fiebre. Tos seca. No presenta mareos."
+        for reason in ("Derivación desde atención primaria.", "Indicio «atención».",
+                       "Indicio «mareos».",
+                       "Tos con sangre", "Indicio «fiebre».", "Tos",
+                       "Indicio «tos seca». Prioridad por «dolor intenso».",
+                       "Alarma por «tos, mareo».", "Indicio «tos seca"):
+            with self.subTest(reason=reason):
+                self.assertFalse(has_evidence(reason, text))
+
+
 def valid_confidence(value):
     if type(value) in (int, float):
         return 0 <= value <= 1
@@ -59,9 +103,7 @@ class AcceptanceTests(unittest.TestCase):
                 self.assertTrue(valid_confidence(result["confianza"]))
                 reason = result["explicacion"]
                 self.assertTrue(isinstance(reason, str) and 1 <= len(reason.split()) <= 30)
-                # Coincidencia léxica mínima. La pertinencia requiere revisión.
-                tokens = set(re.findall(r"\w{4,}", fold(reason)))
-                self.assertTrue(bool(tokens.intersection(re.findall(r"\w+", fold(row["texto"])))))
+                self.assertTrue(has_evidence(reason, row["texto"]), "Cita sin respaldo textual")
 
     def test_privacy(self):
         # Extraer los valores desde las plantillas originales sin compartir
