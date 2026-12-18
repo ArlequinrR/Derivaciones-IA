@@ -10,19 +10,7 @@ Una red de salud ficticia recibe cientos de derivaciones al día en texto libre.
 
 ## ¿Cómo funciona?
 
-```mermaid
-flowchart TD
-    A["📄 Derivaciones en CSV"] --> B["🔒 Oculta los datos personales detectados"]
-    B --> C["🛡️ Aplica las reglas de seguridad y clasificación"]
-    C -->|Caso resuelto o urgencia detectada| D["Propuesta por reglas"]
-    C -->|Alerta sin confirmar| E["Revisión humana"]
-    C -->|Duda sin alerta| F["Consulta a Qwen local"]
-    F --> G["Valida la respuesta o usa el respaldo"]
-    D --> H["📋 Vista por prioridad y CSV de evaluación"]
-    E --> H
-    G --> H
-    H --> I["La gestora revisa y decide"]
-```
+![Tras proteger los datos, el sistema aplica reglas, consulta a Qwen ante dudas sin alerta o solicita revisión humana ante alertas inciertas. La gestora decide por orden de prioridad.](docs/flujo-derivaciones.png)
 
 La gestora puede abrir [salida.gestora.html](salida.gestora.html) desde el proyecto descargado, sin conexión. La vista muestra primero las urgencias, luego los casos que requieren revisión humana, los preferentes y los regulares. Cada propuesta incluye especialidad, prioridad, motivo y confianza.
 
