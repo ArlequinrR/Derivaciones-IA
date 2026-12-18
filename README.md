@@ -8,6 +8,10 @@ Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué es
 
 Una red de salud ficticia recibe cientos de derivaciones al día en texto libre. Mientras la gestora lee cada solicitud, una urgencia puede quedar detrás de un control rutinario. Además, el texto puede incluir teléfonos, correos y RUT que la red debe proteger.
 
+## Enfoque de seguridad
+
+El sistema prioriza la seguridad del paciente y busca reducir el riesgo de que una urgencia pase inadvertida. Si detecta una posible alerta y no puede confirmarla, deriva el caso a revisión humana. La gestora conserva la decisión final.
+
 ## Resultados y cumplimiento
 
 **El sistema detectó las 8 urgencias conocidas.** En las 40 derivaciones con referencia acertó 32 prioridades y 38 especialidades. En el lote completo propuso una prioridad para 97 de 120 casos y dejó 23 para revisión humana.
