@@ -62,9 +62,23 @@ docker compose down
 
 Con NVIDIA compatible y Compose 2.30 o posterior, sustituye `docker compose` por `docker compose -f compose.yaml -f compose.gpu.yaml` en todos los comandos.
 
+## Comparar las mismas reglas con y sin Qwen
+
+Para aislar el aporte del modelo usé el mismo flujo híbrido con un proveedor que siempre activa el respaldo. El modo `--seguridad` omite el control adicional de prioridad y cambiaría dos cosas a la vez. Estos comandos usan Python local desde la raíz, sin descargar el modelo. Comparan con el CSV entregado para evitar variaciones entre equipos.
+
+```sh
+python -B -c "from unittest.mock import Mock; from src.pipeline import run,DATA; from src.hybrid.llm import ModelError; run(provider=Mock(side_effect=ModelError),output=DATA/'Output/sin-qwen.csv')"
+python -B -m src.evaluation.metrics --predicciones Data/Output/sin-qwen.csv --informe Data/Output/sin-qwen.md
+python -B -m src.evaluation.metrics --predicciones salida.csv --informe Data/Output/con-qwen.md
+```
+
+En las 120 filas, las 99 propuestas resueltas por reglas se mantuvieron. De 21 consultas, 20 tuvieron respuesta aceptada y una usó respaldo. Cambiaron siete especialidades y cuatro prioridades. Tres pasaron de revisión a Regular y una a Preferente. No se midió tiempo de trabajo.
+
+En las 40 referencias, la cobertura de prioridad subió del 77,5 % al 80 %. DER-106 ganó un acierto de prioridad y mantuvo una especialidad incorrecta. DER-018 perdió un acierto de especialidad. Ambas versiones acertaron especialidad y prioridad a la vez en 31 de 40 casos.
+
 ## Interpretación y límites
 
-- En la entrega, 99 filas siguieron las reglas y 21 consultaron al modelo. Hubo 20 respuestas aceptadas y un respaldo. Si todas las consultas usan respaldo, comprueba el servicio y el modelo con `docker compose exec ollama ollama list`.
+- Si todas las consultas del modo predeterminado usan respaldo, comprueba el servicio y el modelo con `docker compose exec ollama ollama list`.
 - Entorno de referencia con Python 3.13.12, Ollama 0.15.6 y modelo `0edcdef34593`. En la [repetición CPU](../reports/reproduccion-cpu.md) variaron dos especialidades. En la [repetición GPU](../reports/reproduccion-gpu.md) cambió una prioridad sin etiqueta. Las 40 prioridades oficiales se mantuvieron.
 - Se observaron las 40 etiquetas y los [18 casos de robustez](../reports/prioridad-robustez.md) durante el desarrollo. De los 80 textos sin etiqueta, 63 repiten un motivo etiquetado. Los [16 casos reservados](../reports/validacion-v2.md) se separaron antes de la última revisión de reglas. Las métricas históricas corresponden a la versión entregada.
 - Ollama local recibe solo el texto protegido. Docker desactiva la nube y no publica puertos. El filtro por patrones no garantiza anonimización de formatos desconocidos. La decisión final corresponde a una persona.
