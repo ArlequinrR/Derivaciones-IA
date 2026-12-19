@@ -67,8 +67,10 @@ Con solo 40 ejemplos etiquetados, el proyecto partió de una regla simple de pal
 | Decisión | Motivo |
 |---|---|
 | Reglas de seguridad | El sistema protege las alertas incluso si el modelo falla o propone una prioridad menor. |
-| Qwen local e intercambiable | El modelo interpreta texto ambiguo sin enviarlo a un servicio externo. El equipo puede [sustituirlo](docs/uso.md#cambiar-de-modelo-o-proveedor) y comparar resultados. |
+| IA intercambiable | El sistema usa Qwen local por privacidad y costo. El equipo puede [configurar otro modelo compatible con Ollama](docs/uso.md#cambiar-de-modelo-o-proveedor) sin cambiar las reglas de seguridad. |
 | Docker Compose | El evaluador puede ejecutar el mismo entorno en CPU, sin instalar Python ni Ollama por separado. |
+
+Para integrar un servicio externo, incluso de pago, el equipo debe desarrollar un adaptador y revisar los requisitos de privacidad. Antes de adoptarlo, conviene comparar precisión, costo y tiempo de respuesta con el volumen previsto de derivaciones.
 
 ## Errores y aprendizajes
 
