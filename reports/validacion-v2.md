@@ -2,7 +2,7 @@
 
 | Versión | Recall urgente | U → R | Recall preferente | P → R | Revisiones | Dudas revisadas | Falsas urgencias |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 380bdcd | 2/5 | 0 | 4/5 | 1 | 5 | 1/2 | 1 |
+| 8afe112 | 2/5 | 0 | 4/5 | 1 | 5 | 1/2 | 1 |
 | Actual | 2/5 | 0 | 4/5 | 0 | 7 | 1/2 | 1 |
 
 | ID | Referencia | Propuesta | Evidencia |

@@ -2,7 +2,7 @@
 
 **Decisión recomendada.** Mantener revisión humana cuando la única razón para asignar Regular sea la confianza declarada por Qwen. Probar esta política antes de adoptarla. Las 20 respuestas aceptadas del modelo en el lote fueron Regular con confianza alta. Solo siete de las 21 consultas tienen referencia.
 
-Se auditó la versión `380bdcd` sin cambiar las predicciones. La huella SHA-256 del CSV coincide con el [informe oficial](hibrido.md). El evaluador independiente revisó las discrepancias. Los casos ficticios ya se usaron en desarrollo.
+Se auditó la versión `8afe112` sin cambiar las predicciones. La huella SHA-256 del CSV coincide con el [informe oficial](hibrido.md). El evaluador independiente revisó las discrepancias. Los casos ficticios ya se usaron en desarrollo.
 
 | Criterio | Dictamen y evidencia |
 |---|---|

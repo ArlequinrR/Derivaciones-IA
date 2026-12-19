@@ -33,7 +33,7 @@ if __name__ == "__main__":
     previous = directory / "anterior.json"
     if previous.exists():
         old = {r["derivacion_id"]: r["urgencia"] for r in json.loads(previous.read_text())}
-        lines.append(summary("380bdcd", [(c["urgencia"], old[c["id"]]) for c in cases]))
+        lines.append(summary("8afe112", [(c["urgencia"], old[c["id"]]) for c in cases]))
     predictions = [predict_hybrid(c["id"], c["texto"]) for c in cases]
     pairs = [(c["urgencia"], p["urgencia"]) for c, p in zip(cases, predictions)]
     lines.append(summary("Actual", pairs))
