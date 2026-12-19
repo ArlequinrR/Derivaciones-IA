@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/cabecera-oscura.png">
-  <img src="docs/cabecera-clara.png" width="100%" alt="🩺 Derivaciones IA">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/derivaciones-ia-oscura.png">
+  <img src="docs/derivaciones-ia-clara.png" width="100%" alt="🩺 Derivaciones IA">
 </picture>
 
 Derivaciones IA lee las derivaciones escritas en texto libre por médicos de atención primaria y propone **a qué especialista enviar cada caso, con qué urgencia y por qué**.
