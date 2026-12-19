@@ -1,4 +1,7 @@
-# Derivaciones IA
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/cabecera-oscura.png">
+  <img src="docs/cabecera-clara.png" width="100%" alt="🩺 Derivaciones IA · Python · Docker · Ollama · Qwen local">
+</picture>
 
 Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué especialidad enviarlas**. Antes de clasificar, el sistema oculta los datos personales que reconoce. La decisión final es humana. Proyecto con datos ficticios, sin validación clínica.
 
@@ -8,13 +11,13 @@ Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué es
 
 Una red de salud ficticia recibe cientos de derivaciones al día en texto libre. Mientras la gestora lee cada solicitud, una urgencia puede quedar detrás de un control rutinario. Además, el texto puede incluir teléfonos, correos y RUT que la red debe proteger.
 
-## Enfoque de seguridad y privacidad
+## 🛡️ Enfoque de seguridad y privacidad
 
 El sistema prioriza la seguridad del paciente. Si detecta una posible alerta y no puede confirmarla, deriva el caso a revisión humana. La gestora conserva la decisión final.
 
 Antes de clasificar, el [filtro de privacidad](src/preprocessing/anonymizer.py) oculta teléfonos, correos y RUT reconocidos. También oculta algunos nombres tras indicaciones como «Paciente» o «Nombre». Puede omitir nombres sin etiqueta o formatos desconocidos. Qwen recibe solo el texto filtrado y funciona en el equipo local.
 
-## Resultados y cumplimiento
+## 📊 Resultados y cumplimiento
 
 **El sistema detectó las 8 urgencias conocidas.** La regla simple también las detectó, pero clasificó una preferente como regular. El control de prioridad envió ese caso a revisión.
 
