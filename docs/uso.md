@@ -50,9 +50,9 @@ python -m src.evaluation.metrics --predicciones salida.csv --informe Data/Output
 
 El primer comando comprueba el CSV de la raíz. Sin `--entrega`, la prueba usa `Data/Output/hibrido/salida.csv` si existe y, en su ausencia, el CSV de la raíz. La consola indica qué archivo evaluó. El segundo comando ejecuta la suite local y el tercero recalcula las métricas sin generar predicciones.
 
-## Reproducir el concurso
+## Reproducir la evaluación del desafío
 
-Tras la ejecución local con Docker, el evaluador ejecuta las pruebas y evalúa el lote original. Solo las pruebas de aceptación del concurso exigen los tamaños concretos del enunciado.
+Tras la ejecución local con Docker, el evaluador ejecuta las pruebas y evalúa el lote original. Solo las pruebas de aceptación del desafío exigen los tamaños concretos del enunciado.
 
 ```sh
 docker compose run --rm --no-deps app python -m unittest discover -s tests

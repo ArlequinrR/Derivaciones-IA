@@ -32,7 +32,7 @@ La métrica principal es la sensibilidad de urgencias (*recall*) porque el error
 
 ### Criterios de aceptación
 
-| Criterio del concurso | Evidencia |
+| Criterio del desafío | Evidencia |
 |---|---|
 | CA1 · Seguridad | El sistema detectó 8/8 urgencias y evitó clasificar como regular cualquier caso urgente o preferente etiquetado. |
 | CA2 · Privacidad | La prueba verificó que el sistema ocultó los datos personales de los 10 casos previstos antes de consultar al modelo y en la salida. |
