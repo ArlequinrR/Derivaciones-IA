@@ -3,7 +3,11 @@
   <img src="docs/cabecera-clara.png" width="100%" alt="🩺 Derivaciones IA · Python · Docker · Ollama · Qwen local">
 </picture>
 
-Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué especialidad enviarlas**. Antes de clasificar, el sistema oculta los datos personales que reconoce. La decisión final es humana. Proyecto con datos ficticios, sin validación clínica.
+Derivaciones IA lee las derivaciones escritas en texto libre por médicos de atención primaria y propone **a qué especialista enviar cada caso, con qué urgencia y por qué**.
+
+Ayuda a la gestora a identificar qué casos revisar primero, protege los datos personales y solicita revisión humana ante la incertidumbre. La decisión final siempre la toma una persona.
+
+*Proyecto desarrollado con datos ficticios, sin validación clínica.*
 
 [CSV de entrega](salida.csv) · [Diagramas](docs/diagramas.md) · [Guía de uso y evaluación](docs/uso.md) · [Enunciado](PROBLEM.MD)
 
