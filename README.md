@@ -1,8 +1,8 @@
 # Derivaciones IA
 
-Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué especialidad enviarlas**. Antes de clasificar, el sistema oculta los datos personales que reconoce. La decisión final es humana. Proyecto con [datos ficticios](Data/Raw/LEEME.txt), sin validación clínica.
+Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué especialidad enviarlas**. Antes de clasificar, el sistema oculta los datos personales que reconoce. La decisión final es humana. Proyecto con datos ficticios, sin validación clínica.
 
-[Pruebas sin Docker](#pruebas-sin-docker) · [Ejecución local](#ejecución-local) · [CSV de entrega](salida.csv) · [Diagramas](docs/diagramas.md) · [Guía de uso y evaluación](docs/uso.md) · [Enunciado](PROBLEM.MD)
+[CSV de entrega](salida.csv) · [Diagramas](docs/diagramas.md) · [Guía de uso y evaluación](docs/uso.md) · [Enunciado](PROBLEM.MD)
 
 ## El problema
 
