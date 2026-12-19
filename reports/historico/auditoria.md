@@ -14,7 +14,7 @@ Se auditó la versión `380bdcd` sin cambiar las predicciones. La huella SHA-256
 
 ## Qué cambió en las 40 referencias
 
-| Indicador | [Baseline](baseline.md) | Híbrido |
+| Indicador | [Baseline](../baseline.md) | Híbrido |
 |---|---:|---:|
 | Sensibilidad de Urgente | 8/8 | 8/8 |
 | Sensibilidad de Preferente | 11/14 | 11/14 |

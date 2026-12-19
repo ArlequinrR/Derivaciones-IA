@@ -2,19 +2,35 @@
 
 Ayuda a la gestora a **identificar qué derivaciones revisar primero y a qué especialidad enviarlas**. Antes de clasificar, el sistema oculta los datos personales que reconoce. La decisión final es humana. Proyecto con [datos ficticios](Data/Raw/LEEME.txt), sin validación clínica.
 
-[CSV de entrega](salida.csv) · [Diagramas](docs/diagramas.md) · [Guía de uso y evaluación](docs/uso.md) · [Enunciado](PROBLEM.MD)
+[Pruebas sin Docker](#pruebas-sin-docker) · [Ejecución local](#ejecución-local) · [CSV de entrega](salida.csv) · [Diagramas](docs/diagramas.md) · [Guía de uso y evaluación](docs/uso.md) · [Enunciado](PROBLEM.MD)
 
 ## El problema
 
 Una red de salud ficticia recibe cientos de derivaciones al día en texto libre. Mientras la gestora lee cada solicitud, una urgencia puede quedar detrás de un control rutinario. Además, el texto puede incluir teléfonos, correos y RUT que la red debe proteger.
 
-## Enfoque de seguridad
+## Enfoque de seguridad y privacidad
 
-El sistema prioriza la seguridad del paciente y busca reducir el riesgo de que una urgencia pase inadvertida. Si detecta una posible alerta y no puede confirmarla, deriva el caso a revisión humana. La gestora conserva la decisión final.
+El sistema prioriza la seguridad del paciente. Si detecta una posible alerta y no puede confirmarla, deriva el caso a revisión humana. La gestora conserva la decisión final.
+
+Antes de clasificar, el [filtro de privacidad](src/preprocessing/anonymizer.py) oculta teléfonos, correos y RUT reconocidos. También oculta algunos nombres tras indicaciones como «Paciente» o «Nombre». Puede omitir nombres sin etiqueta o formatos desconocidos. Qwen recibe solo el texto filtrado y funciona en el equipo local.
 
 ## Resultados y cumplimiento
 
-**El sistema detectó las 8 urgencias conocidas.** En las 40 derivaciones con referencia acertó 32 prioridades y 38 especialidades. En el lote completo propuso una prioridad para 97 de 120 casos y dejó 23 para revisión humana.
+**El sistema detectó las 8 urgencias conocidas.** La regla simple también las detectó, pero clasificó una preferente como regular. El control de prioridad envió ese caso a revisión.
+
+La métrica principal es la sensibilidad de urgencias (*recall*) porque el error más grave es dejar pasar una urgencia como regular. El F1 macro da igual peso a cada categoría. La evaluación cuenta una revisión pendiente como una prioridad sin acertar.
+
+| Método | Urgencias detectadas | Preferentes como regulares | Revisiones | F1 urgencia | F1 especialidad |
+|---|---:|---:|---:|---:|---:|
+| [Palabras clave](reports/baseline.md) | 8/8 | 1 | 7/40 | 89,75 % | 97,37 % |
+| [Reglas sin Qwen](reports/sin-qwen.md) | 8/8 | 0 | 9/40 | 89,33 % | 97,37 % |
+| [Mismas reglas con Qwen](reports/prioridad.md) | 8/8 | 0 | 8/40 | 90,62 % | 94,24 % |
+
+**Aporte de Qwen.** En el [lote completo](docs/uso.md#comparar-las-mismas-reglas-con-y-sin-qwen), el modelo redujo de 27 a 23 los casos marcados para revisión. Solo uno de esos cuatro tenía referencia. En las 40 referencias ganó un acierto de prioridad y perdió uno de especialidad. Con y sin Qwen, el sistema acertó ambos campos en 31 casos.
+
+**Límite principal.** El desarrollo utilizó las 40 referencias. En [16 casos sintéticos reservados](reports/validacion-v2.md), el sistema detectó directamente **2 de 5 urgencias** y envió las otras 3 a revisión.
+
+### Criterios de aceptación
 
 | Criterio del concurso | Evidencia |
 |---|---|
@@ -23,8 +39,6 @@ El sistema prioriza la seguridad del paciente y busca reducir el riesgo de que u
 | CA3 · Explicaciones | Cada una de las 120 explicaciones contiene evidencia del texto y respeta el máximo de 30 palabras. |
 | CA4 · Respaldo | Ante 21 fallos simulados, el sistema devolvió la propuesta por reglas y la marcó como respaldo en los 21 casos. |
 | CA5 · Documentación | La comparación incluye la regla simple, el sistema híbrido y [tres errores explicados](#errores-y-aprendizajes). |
-
-**Límite principal.** El desarrollo utilizó las 40 referencias. En [16 casos sintéticos reservados](reports/validacion-v2.md), el sistema detectó directamente **2 de 5 urgencias** y envió las otras 3 a revisión. El filtro de privacidad puede omitir formatos desconocidos.
 
 ## Vista de la gestora
 
@@ -38,25 +52,7 @@ La vista muestra 24 propuestas urgentes. La evaluación confirma 8 y deja 16 sin
 
 ![Tras proteger los datos, el sistema aplica reglas, consulta a Qwen ante dudas sin alerta o solicita revisión humana ante alertas inciertas. La gestora decide por orden de prioridad.](docs/flujo-derivaciones.png)
 
-## ¿Cómo se construyó?
-
-Con solo 40 ejemplos etiquetados, el proyecto partió de una regla simple de palabras clave. Esa primera versión sirve como referencia para medir qué aporta cada mejora.
-
-| Decisión | Motivo |
-|---|---|
-| Reglas de seguridad | El sistema protege las alertas incluso si el modelo falla o propone una prioridad menor. |
-| Qwen local e intercambiable | El modelo interpreta texto ambiguo sin enviarlo a un servicio externo. El equipo puede [sustituirlo](docs/uso.md#cambiar-de-modelo-o-proveedor) y comparar resultados. |
-| Docker Compose | El evaluador puede ejecutar el mismo entorno en CPU, sin instalar Python ni Ollama por separado. |
-
-## ¿Qué aporta la IA?
-
-La [evaluación](docs/uso.md#reproducir-el-concurso) mide la detección de urgencias (*recall*) y usa el F1 macro para dar igual peso a cada categoría. Una revisión pendiente cuenta como una prioridad sin acertar.
-
-| Método | Urgencias detectadas | Preferentes como regulares | Revisiones | F1 urgencia | F1 especialidad |
-|---|---:|---:|---:|---:|---:|
-| [Palabras clave](reports/baseline.md) | 8/8 | 1 | 7/40 | 89,75 % | 97,37 % |
-| [Reglas sin Qwen](reports/sin-qwen.md) | 8/8 | 0 | 9/40 | 89,33 % | 97,37 % |
-| [Mismas reglas con Qwen](reports/prioridad.md) | 8/8 | 0 | 8/40 | 90,62 % | 94,24 % |
+### Ejemplo de una duda sin alerta
 
 El [caso sintético V01](tests/fixtures/validacion_v2.json) ilustra cómo el contexto cambia la interpretación de una palabra.
 
@@ -64,7 +60,15 @@ El [caso sintético V01](tests/fixtures/validacion_v2.json) ilustra cómo el con
 
 La combinación de «hombro» y «lunar» dejó la especialidad en duda y el sistema sin Qwen pidió revisión. Qwen citó el cambio de color y forma del lunar y propuso **Preferente**, la prioridad esperada.
 
-En el [lote de 120 derivaciones](docs/uso.md#comparar-las-mismas-reglas-con-y-sin-qwen), Qwen redujo las revisiones de 27 a 23. Solo una de esas cuatro prioridades tenía referencia. Con y sin Qwen, el sistema acertó especialidad y prioridad a la vez en **31 de 40 casos**. El beneficio en otros lotes sigue por comprobarse.
+## Decisiones técnicas
+
+Con solo 40 ejemplos etiquetados, el proyecto partió de una regla simple de palabras clave. El desarrollo contó con apoyo de Codex para implementar el flujo, preparar pruebas y revisar los resultados. La [comparación de métodos](reports/README.md) permitió evaluar cada decisión.
+
+| Decisión | Motivo |
+|---|---|
+| Reglas de seguridad | El sistema protege las alertas incluso si el modelo falla o propone una prioridad menor. |
+| Qwen local e intercambiable | El modelo interpreta texto ambiguo sin enviarlo a un servicio externo. El equipo puede [sustituirlo](docs/uso.md#cambiar-de-modelo-o-proveedor) y comparar resultados. |
+| Docker Compose | El evaluador puede ejecutar el mismo entorno en CPU, sin instalar Python ni Ollama por separado. |
 
 ## Errores y aprendizajes
 
@@ -76,9 +80,20 @@ En el [lote de 120 derivaciones](docs/uso.md#comparar-las-mismas-reglas-con-y-si
 
 La [prueba de explicabilidad](tests/test_acceptance.py) comprueba cada cita o fragmento literal y detecta omisiones de negaciones simples. La pertinencia del motivo requiere revisión humana.
 
+## Pruebas sin Docker
+
+Desde la raíz del proyecto, el evaluador puede verificar el CSV entregado con Python 3.10 o posterior, sin instalar dependencias ni descargar Qwen.
+
+```sh
+python -m tests.test_acceptance --entrega
+python -m unittest discover -s tests
+```
+
+La [guía de evaluación](docs/uso.md#verificar-la-entrega-sin-docker) explica cómo recalcular las métricas. Estas pruebas no generan predicciones nuevas.
+
 ## Ejecución local
 
-El proyecto requiere Docker Compose con contenedores Linux. La primera ejecución descarga el modelo de 2,5 GB. El costo de API es **US$0 por derivación**, sin incluir equipo ni electricidad.
+Para generar nuevas predicciones con Qwen, el proyecto utiliza Docker Compose con contenedores Linux. La primera ejecución descarga el modelo de 2,5 GB. El costo de API es **US$0 por derivación**, sin incluir equipo ni electricidad.
 
 El evaluador ejecuta estos tres comandos desde la raíz del proyecto.
 

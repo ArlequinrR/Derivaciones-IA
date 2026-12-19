@@ -2,6 +2,7 @@
 
 import csv
 import re
+import sys
 import unicodedata
 import unittest
 from pathlib import Path
@@ -141,8 +142,15 @@ class AcceptanceTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    # Verifica el CSV real después de una ejecución, sin invocar otra vez al LLM.
-    path = RAW.parent / "Output" / "hibrido" / "salida.csv"
+    # La entrega puede comprobarse incluso si ya existe otra ejecución local.
+    generated = RAW.parent / "Output" / "hibrido" / "salida.csv"
+    delivered = RAW.parents[1] / "salida.csv"
+    if "--entrega" in sys.argv:
+        sys.argv.remove("--entrega")
+        path = delivered
+    else:
+        path = generated if generated.exists() else delivered
+    print("CSV evaluado:", path.relative_to(RAW.parents[1]), flush=True)
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames != ["derivacion_id", "especialidad", "urgencia", "explicacion", "confianza"]:
